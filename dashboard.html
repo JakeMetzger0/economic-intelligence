@@ -1,0 +1,616 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="U.S. economic briefing covering growth, prices, jobs, rates, credit and markets. Explore charts, compare trends and see upcoming releases.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#0b283a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36'%3E%3Crect width='36' height='36' fill='%230b283a' rx='8'/%3E%3Cpath d='M8 25V17M15 25V10M22 25V15M29 25V7' stroke='%2386e2c6' stroke-width='3'/%3E%3C/svg%3E">
+<title>Economic Intelligence | U.S. briefing</title>
+<style>
+:root{color-scheme:light;--ink:#132f42;--dim:#536978;--line:#d8e1e5;--navy:#0b283a;--teal:#007664;--blue:#306b98;--paper:#f3f6f6;--red:#ab4a2e;--wash:#e2f2ec;--font:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+*{box-sizing:border-box}
+html{scroll-padding-top:62px}
+body{margin:0;background:var(--paper);font:14px/1.46 var(--font);color:var(--ink);font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit}
+button,a,input,select,summary{touch-action:manipulation}
+button{border:0;padding:0;background:none;cursor:pointer}
+button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #5c9ac9;outline-offset:2px}
+a{color:var(--teal);text-underline-offset:3px}
+p,h1,h2,h3,h4{margin:0}
+h1,h2{letter-spacing:-.025em;line-height:1.16;font-weight:650}
+h1{font:normal clamp(27px,2.85vw,40px)/1.12 Georgia,"Times New Roman",serif;letter-spacing:-.033em;text-wrap:balance}
+h2{font-size:18px}h3{font-size:15px;line-height:1.3}
+small,.small{font-size:12px;line-height:1.44;color:var(--dim)}
+b,strong{font-weight:650}
+.wrap{width:min(1320px,94%);margin:auto}
+.brandbar{background:var(--navy);color:#fff}
+.brand,.flex,.between,.row,.actions,.pill,.tabrow,.inline,.subnav{display:flex;align-items:center;gap:10px}
+.between,.row{justify-content:space-between}
+.brand{font-size:18px;font-weight:600;letter-spacing:-.4px;min-height:62px;gap:12px;white-space:nowrap}
+.mark{width:33px;height:33px}
+.tag{font-size:10px;border-left:1px solid #416073;padding-left:13px;color:#b5cedb;letter-spacing:1.55px;text-transform:uppercase;font-weight:600}
+.brandbar button{display:inline-flex;align-items:center;gap:8px;border:1px solid #446170;border-radius:7px;color:#f5ffff;font-size:13px;font-weight:500;padding:7px 12px}
+.brandbar button:hover{background:#214255}
+.brandbar .search{color:#d2e3ec;min-width:172px;justify-content:flex-start;background:#17394b}
+kbd{padding:0 5px;border:1px solid #547283;border-radius:4px;margin-left:auto;font:12px/18px Arial}
+.icon{width:16px;height:16px;flex-shrink:0;vertical-align:middle}
+nav{background:white;box-shadow:0 1px var(--line);position:sticky;top:0;z-index:6}
+.tabrow{overflow-x:auto;gap:28px;scrollbar-width:thin}
+.tabrow button{font-size:13px;font-weight:600;border-bottom:3px solid transparent;padding:15px 1px 12px;color:var(--dim);white-space:nowrap}
+.tabrow button:first-child{margin-left:2px}
+.tabrow button.active{color:var(--teal);border-color:var(--teal)}
+.tabrow button:hover,.link:hover,.close:hover{color:var(--teal)}
+.datebar{font-size:12px;color:var(--dim);white-space:nowrap;margin-left:auto;padding-left:12px}
+main{padding-top:22px}
+.intro{margin:0 0 18px}
+.intro p{max-width:1000px;font-size:14px;color:#435965;text-wrap:pretty;margin-top:7px}
+.eyebrow{color:var(--teal);font-size:11px;line-height:1.4;letter-spacing:1.5px;font-weight:700;text-transform:uppercase}
+.kicker{min-height:21px;margin-bottom:6px}
+.cover{display:inline-flex;align-items:center;gap:7px;font-size:12px;color:#356058;font-weight:500}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--teal);display:inline-block;flex:none}
+.cover.warn{color:var(--red)}.warn .dot{background:#b65526}
+.warning{background:#fff3dd;color:#834411;padding:10px 14px;border-radius:7px;margin:10px 0;font-size:13px}
+.link{font-size:12px;display:inline-flex;align-items:center;gap:6px;color:#006e60;font-weight:650;white-space:nowrap;text-decoration:none}
+.link .icon{width:14px;height:14px}.link:hover{text-decoration:underline}
+.panel,.tile{background:white;border:1px solid var(--line);border-radius:12px;box-shadow:0 2px 3px #294b5a03;min-width:0}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.tile{padding:15px 17px 13px;text-align:left;transition:border-color .14s,box-shadow .14s;position:relative;overflow:hidden;display:flex;flex-direction:column;gap:7px;justify-content:space-between}
+.tile:hover{border-color:#64a4a0;box-shadow:0 4px 13px #173f5010}
+.tile .row,.tile .between{width:100%}
+.tile .top{font-size:13px;font-weight:600;gap:5px}
+.tile .top .icon{width:14px;color:#8496a0}
+.tile .quote{font-size:clamp(24px,2.05vw,30px);font-weight:640;letter-spacing:-1.05px;color:#112d40;line-height:1.15;white-space:nowrap}
+.tile .quote.range{font-size:clamp(19px,1.86vw,26px)}
+.spark{width:33%;height:38px;max-width:114px;flex-shrink:1;min-width:0}
+.tile .pair{font-size:11.5px;color:var(--dim);gap:5px;display:flex;align-items:baseline;justify-content:space-between;width:100%;flex-wrap:wrap}
+.pair span{white-space:nowrap}
+.up{color:var(--teal)}.down{color:var(--red)}.muted{color:var(--dim)}
+.no{color:#637988;font-size:13px;font-weight:400;letter-spacing:0}
+.split{display:grid;grid-template-columns:minmax(0,1.88fr) minmax(325px,1fr);gap:16px;margin-top:16px}
+.panel{padding:18px 20px}
+.heading{margin-bottom:12px;gap:8px}
+.digest{display:grid;grid-template-columns:98px 1fr 14px;text-align:left;gap:10px;padding:11px 0;width:100%;align-items:start;border-top:1px solid #e7edef}
+.digest:last-child{padding-bottom:1px}
+.digest .label{font-size:12px;font-weight:600;color:var(--teal);padding-top:2px}
+.digest p{font-size:13.5px;line-height:1.44;color:#475f6f}
+.digest p b{color:var(--ink)}
+.digest .icon{color:#799298;margin-top:2px;width:14px}
+.digest:hover p b{text-decoration:underline;text-underline-offset:3px}
+.event{display:grid;grid-template-columns:48px 1fr 16px;gap:12px;align-items:center;padding:10px 0;border-top:1px solid #e7edef;text-align:left;color:inherit;text-decoration:none;width:100%}
+.event:hover b,.indrow:hover b,.searchitem:hover b{text-decoration:underline;text-underline-offset:3px;color:var(--teal)}
+.event:last-child{padding-bottom:0}
+.day{background:#edf4f4;border-radius:7px;text-align:center;padding:5px 0;color:#1d4d50}
+.day span{display:block;font-size:10px;font-weight:670;text-transform:uppercase;line-height:1}
+.day strong{display:block;font-size:18px;letter-spacing:-.6px;line-height:1.08;margin-top:3px}
+.event b{display:block;font-size:13.5px}
+.event .icon{color:#7b929c;width:14px}
+footer{border-top:1px solid var(--line);padding:13px 0 19px;margin-top:19px;color:#546c79;font-size:11px}
+footer .row{flex-wrap:wrap;gap:7px}
+footer p{margin-top:5px}
+.subnav{gap:6px;flex-wrap:wrap;margin-bottom:15px}
+.subnav button,.outline,select{font-size:12px;padding:8px 12px;color:#274657;border:1px solid #cddce0;border-radius:7px;background:#fff;font-weight:600;white-space:nowrap}
+.subnav button.on,.outline.primary{background:#123649;color:white;border-color:#123649}
+.subnav button:not(.on):hover,.outline:hover{border-color:#008578;color:#007160}
+.outline.primary:hover{background:#224e62;color:#fff}
+.outline .icon{margin-right:6px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.indicatorlist .sub,.indrow{display:grid;grid-template-columns:minmax(140px,1.65fr) minmax(80px,1fr) .9fr .87fr 16px;gap:12px;text-align:left;align-items:center}
+.indrow{padding:12px 0;border-top:1px solid #e2e9ed;width:100%;font-size:13px}
+.indicatorlist .sub{margin:16px 0 6px;color:var(--dim);font-weight:600;font-size:11px}
+.indrow span{display:block}
+.indrow .val{font-size:15px;font-weight:650}
+.indrow small{display:block;font-size:11.5px}
+.indrow .icon{color:var(--dim)}
+.indrow .spark{width:100%;height:32px}
+.story{padding:14px 0;border-top:1px solid #e3e9eb}
+.story p,.notes p,.note{font-size:13px;color:#435c69;line-height:1.55;margin-top:6px}
+.story:last-child{padding-bottom:0}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.chips button,.chip{font-size:11.5px;color:#155b56;background:#e6f3ee;border-radius:5px;padding:5px 8px}
+.chips button:hover{background:#d2ece3}
+.aside{align-self:start}
+.fund{display:grid;grid-template-columns:minmax(128px,1.62fr) .72fr .72fr .8fr .84fr;align-items:center;gap:5px;border-top:1px solid #e4eaed;text-align:right;font-size:13px;padding:8px 0;width:100%}
+.fund div:first-child{text-align:left}
+.fund.labels{font-size:11px;font-weight:600;color:#556c7b;padding:6px 0 8px;border-top:0}
+.fund.labels button{text-align:right;font-weight:650;white-space:nowrap}
+.fund.labels button.on{color:#007665}
+.fund b{display:inline-block;width:44px;font-size:12.5px}
+.fund .name{font-size:12px;color:#4c6271}
+.fund:not(.labels):hover{background:#f5faf8}
+.fund .best{font-weight:650}
+.bar{height:5px;width:100%;display:flex;margin:9px 0;background:#e6ecec}
+.bar span{background:#078474}
+.fundsummary{margin-top:16px}
+.smallcards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.mini{border-radius:8px;background:#f1f6f6;padding:12px;min-width:0;text-align:left}
+.mini strong{font-size:20px;letter-spacing:-.6px;display:block}
+.mini span{font-size:12px;display:block;color:var(--dim)}
+button.mini:hover{background:#e1f3ee}
+.leg{display:inline-block;width:17px;border-top:3px solid var(--teal);margin-right:5px;vertical-align:middle}
+.leg.alt{border-top:2px dashed #7996af}
+.curve svg{width:100%;height:auto;display:block;margin:4px 0 13px}
+.calc{margin-top:16px}
+.inputs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.inputs input,.inputs select{margin-top:6px;border:1px solid #b8ccd3;background:#fff;padding:10px;border-radius:6px;color:var(--ink);font-size:15px;width:100%}
+.result{margin:14px 0 0;padding:14px;background:#e7f3ee;border-radius:7px;font-size:13px}
+.result b{font-size:24px;display:block;letter-spacing:-.7px}
+.calrow{display:grid;grid-template-columns:56px minmax(145px,.46fr) 1fr 20px;gap:15px;padding:13px 0;border-top:1px solid var(--line);align-items:center;text-decoration:none;color:inherit}
+.calrow p{font-size:13px;color:#445d6b}
+.calrow:hover b{color:var(--teal)}
+.calrow .icon{color:var(--dim)}
+.calrow b{display:block}
+.notes h3{margin-top:16px}
+.notes h3:first-child{margin-top:0}
+dialog{width:min(735px,95vw);border:0;padding:0;border-radius:14px;color:var(--ink);box-shadow:0 25px 100px #07263735;max-height:90vh;overflow:auto}
+dialog::backdrop{background:#0c233373;backdrop-filter:blur(2px)}
+dialog .inside{padding:25px}
+.close{padding:7px;border-radius:8px;color:#415b6d;background:#edf4f4;line-height:1}
+dialog h2{margin-top:6px;font-size:24px}
+.close .icon{width:19px;height:19px}
+.mega{font-size:32px;letter-spacing:-.9px;margin-right:9px}
+.modalrow{margin:15px 0 8px;align-items:end;flex-wrap:wrap}
+.graph{margin:10px 0 5px;position:relative}
+.graph svg{width:100%;height:auto;display:block;touch-action:pan-y}
+#hint{color:#145a55;font-weight:600;font-size:12px;min-height:20px;text-align:right}
+dialog .smallcards{margin:16px 0}
+dialog .mini{padding:10px}
+dialog .mini strong{font-size:17px}
+dialog .subnav{margin:0}
+dialog .subnav button{padding:6px 9px}
+dialog .source{border-top:1px solid var(--line);margin-top:16px;padding-top:13px;color:#506878;font-size:12px}
+.searchbox{display:flex;align-items:center;gap:12px;padding:2px 0 18px;border-bottom:1px solid var(--line)}
+.searchbox input{width:100%;font-size:17px;padding:5px 0;border:none;outline:none}
+.searchitem{padding:11px 3px;border-bottom:1px solid #e6ebee;width:100%;display:flex;gap:12px;align-items:center;text-align:left}
+.searchitem span:last-child{margin-left:auto;text-align:right}
+.searchitem small{display:block}
+#found{max-height:55vh;overflow:auto}
+#modal{background:#fff}
+.empty{padding:14px 0;color:var(--dim)}
+@media(max-width:1100px){
+.wrap{width:95%}.panel{padding:16px}.tile{padding:13px}.tabrow{gap:22px}.tag{display:none}.tile .quote{font-size:24px}.tile .quote.range{font-size:20px}.tile .pair{font-size:11px}.datebar{font-size:11px}.split{grid-template-columns:minmax(0,1.6fr) minmax(290px,1fr)}.digest{grid-template-columns:80px 1fr 12px;gap:6px}.fund .name{display:block}.fund{font-size:12px}.indview{grid-template-columns:1fr}.indicatorlist .sub,.indrow{grid-template-columns:minmax(100px,1.5fr) minmax(80px,1fr) .9fr .8fr 13px;gap:6px}.indrow .val{font-size:14px}}
+@media(max-width:885px){
+.datebar{display:none}.brandbar .search{min-width:0}.brandbar kbd{display:none}.split,.grid2{grid-template-columns:1fr}.tile .spark{width:29%}.tiles{gap:9px}.tile{padding:10px 11px}.tile .top{font-size:12px}.tile .top .icon{display:none}.tile .pair{display:block}.pair span{display:block}.tile .quote.range{font-size:18px}.fund .name{display:inline}.tabrow{gap:20px}.intro p{font-size:13px}.actions{gap:7px}.fund{font-size:13px}}
+@media(max-width:675px){
+.wrap{width:92%}.brand{font-size:16px;gap:8px;min-height:55px}.mark{width:27px}.actions .txt,.actions kbd,.brandbar #exportbtn{display:none}.brandbar button{padding:8px 9px}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.tile .quote{font-size:23px}.tile .quote.range{font-size:18px}.tile .spark{height:31px;width:28%}.tile .top{font-size:11.7px}.tile .row{gap:4px}.tile .pair{font-size:10.7px}.tile{gap:4px}.intro h1{font-size:29px}.intro p{font-size:13px}.intro .kicker{flex-wrap:wrap;gap:4px}.kicker .eyebrow{font-size:10px}.cover{font-size:10px}.tabrow{gap:20px}.tabrow button{font-size:12px;padding:13px 0 11px}main{padding-top:17px}.panel{padding:15px}.digest{display:block;padding:10px 0}.digest p{font-size:13px;margin-top:3px}.digest .icon{display:none}.smallcards{grid-template-columns:1fr 1fr}.mini strong{font-size:18px}.calrow{grid-template-columns:47px 1fr 14px;gap:6px 13px}.calrow p{grid-area:2 / 2 / 3 / 4}.calrow .icon{grid-area:1/3}.fund{grid-template-columns:1.45fr .8fr .8fr .8fr .8fr;font-size:11.5px;gap:4px}.fund .name{font-size:10.5px;display:block}.fund.labels{font-size:10px}.small{font-size:11px}.indicatorlist .sub,.indrow{grid-template-columns:1.6fr 1fr .85fr;gap:5px}.indrow .spark,.indrow .icon,.indicatorlist .sub .opt{display:none}.indrow .val,.indrow{font-size:12px}.indrow small{font-size:10px}.subnav{gap:5px}.subnav button,.outline{font-size:11.5px;padding:7px 9px}.heading{flex-wrap:wrap}.panel h2{font-size:16px}.inputs{grid-template-columns:1fr 1fr}.inputs label:first-child{grid-column:span 2}dialog .inside{padding:16px}dialog .modalrow{display:block}.modalrow .subnav{margin-top:8px}.mega{font-size:27px}dialog h2{font-size:20px}.intro{margin-bottom:14px}.aside .flex{flex-wrap:wrap}}
+@media(max-width:370px){.spark{display:none}.brand{font-size:14px}.fund .name{max-width:65px}.fund{font-size:10.5px}.tile .top{min-height:31px}.tabrow{gap:14px}}
+@page{size:landscape;margin:8mm}
+@media print{
+body{background:white;font-size:12px;print-color-adjust:exact;-webkit-print-color-adjust:exact}nav,.actions,.link,.icon,.noprint,dialog{display:none!important}.wrap{width:100%}.brandbar{background:white;color:var(--ink);border-bottom:1px solid #c2d1d6}.brand{min-height:36px;font-size:16px}.mark{width:23px}.tag{color:#425963;display:block}.intro h1{font-size:28px}.intro{margin-bottom:10px}.intro p{font-size:12px;margin-top:4px}.tile{padding:9px 12px;gap:4px}.tile .quote{font-size:22px}.tile .quote.range{font-size:19px}.tile .top{font-size:12px}.tile .pair{font-size:10px;display:flex}.spark{height:28px}.tiles{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}.split{grid-template-columns:1.8fr 1fr;gap:10px;margin-top:10px}.panel{padding:10px 13px}.panel h2{font-size:15px}.heading{margin-bottom:7px}.digest{grid-template-columns:74px 1fr;gap:5px;padding:7px 0;display:grid}.digest p,.digest .label,.event b{font-size:11px}.event{padding:6px 0;grid-template-columns:41px 1fr}.day{padding:4px 0}.day strong{font-size:14px}small,.small{font-size:10px}main{padding-top:10px}footer{margin-top:9px;padding:7px 0;font-size:9px}.panel,.tile{box-shadow:none}.warning{padding:6px;font-size:11px}.kicker{margin-bottom:2px}.datebar{display:none}.grid2{display:grid;grid-template-columns:1fr 1fr}.fund{padding:3px 0;font-size:11px}.fund .name{display:inline;font-size:10px}.fund .icon{display:none}.fund b{font-size:10px;width:35px}.calrow,.indrow,.story{break-inside:avoid}}
+@media screen and (min-width:1000px) and (max-height:820px){
+.brand{min-height:52px}.tabrow button{padding-top:12px;padding-bottom:10px}main{padding-top:15px}.intro{margin-bottom:14px}
+h1{font-size:32px}.tile{padding:11px 14px;gap:4px}.tiles{gap:10px}.heading{margin-bottom:8px}.split{margin-top:12px}.panel{padding:14px 17px}
+.digest{padding:8px 0}.event{padding:7px 0}.day{padding:4px 0}.spark{height:34px}.intro p{max-width:none}.digest p{font-size:13px}}
+@media(max-width:675px){.brandbar #refresh .txt{display:none}.brandbar #refresh{padding:7px}.brandbar .actions{gap:5px}}
+@media(max-width:430px){.brandbar #printbtn{display:none}}
+@media(max-width:560px){.tile .pair span{white-space:normal}.subnav{align-items:stretch}.tabrow{scrollbar-width:none}.tag{display:none}}
+.mobile-stamp{display:none}.chip:hover{color:#054a41;background:#c6e8de}.tradingview-widget-container{width:100%;overflow:hidden}
+#tv-note{margin-top:15px}.tradingview-widget-copyright{font-size:12px;text-align:center;padding:4px;color:var(--dim)}
+@media(max-width:885px){.mobile-stamp{display:block;font-size:11.5px;font-weight:550;color:var(--dim);margin-top:13px}.intro{padding-top:12px}.kicker{flex-wrap:wrap}}
+@media(max-width:390px){.brandbar #exportbtn{display:none}.brandbar button{padding:5px}.brand{font-size:15px}}
+@media print{.mobile-stamp{display:block}#tv-container{display:none}}
+.comparison summary{font-size:16px;font-weight:650;cursor:pointer}
+.comparison p{margin:10px 0}.ref-row{display:grid;grid-template-columns:1.45fr repeat(3,1fr);align-items:center;gap:8px;text-align:left;width:100%;padding:11px 2px;border-bottom:1px solid var(--line);font-size:13px}
+.ref-row small{display:block;margin-top:3px;color:var(--dim)}button.ref-row:hover{background:#f0f7f6}.ref-row span:not(:first-child){text-align:right}
+@media(max-width:675px){.ref-row{font-size:11px;gap:5px;overflow-wrap:anywhere}.ref-row small{font-size:10px}.intro .kicker{row-gap:5px}}
+</style>
+</head>
+<body>
+<header class="brandbar"><div class="wrap between">
+<button id="brand" style="border:0;padding:0" aria-label="Back to briefing"><span class="brand"><svg class="mark" viewBox="0 0 35 35" aria-hidden="true"><rect x="1" y="1" width="33" height="33" rx="9" fill="#86e2c6"/><path d="M8 24V16M14 24V11M20 24V18M26 24V8" stroke="#0b3442" stroke-width="3.1"/></svg>Economic Intelligence<span class="tag">U.S. briefing</span></span></button>
+<div class="actions"><button class="search" id="finder" aria-label="Find a metric"></button><button id="refresh" aria-label="Copy website link"></button><button id="exportbtn" aria-label="Export data"></button><button id="printbtn" aria-label="Print current view"></button></div>
+</div></header>
+<nav aria-label="Report views"><div id="tabs" class="wrap tabrow"></div></nav>
+<div class="wrap" id="status">__NOTICE__</div><div class="wrap" role="status"><div id="age"></div><div id="update"></div><div id="mobile-stamp" class="mobile-stamp"></div></div><main id="root" class="wrap">__FALLBACK__</main>
+<div class="wrap"><footer id="foot"></footer></div>
+<dialog id="modal" aria-label="Report detail"><div class="inside" id="inside"></div></dialog>
+<noscript>Enable JavaScript in your browser to open the charts, indicator details and report controls.</noscript>
+<script id="model" type="application/json">__PAYLOAD__</script>
+<script>
+
+'use strict'
+const $=id=>document.getElementById(id),D=JSON.parse($('model').textContent), M=D.metrics, F=D.markets, R=D.read
+const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
+const ICONS={share:'M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 1 0-7-7l-1.8 1.7 M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 1 0 7 7l1.7-1.7',refresh:'M20 11a8 8 0 1 0-2 7M20 4v7h-7',arrow:'M4 12h16m-6-6 6 6-6 6',next:'m9 6 6 6-6 6',external:'M6 18 18 6M7 6h11v11',search:'M20 20l-5-5M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0',close:'m6 6 12 12M6 18 18 6',save:'M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5',print:'M6 8V3h12v5M6 17H3V8h18v9h-3M6 14h12v7H6zm11-3h1'}
+const ico=name=>`<svg viewBox="0 0 24 24" class="icon" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${ICONS[name]}"/></svg>`
+const pages={brief:'Briefing',economy:'Economic indicators',money:'Rates & money',markets:'Markets',calendar:'Calendar',data:'Sources & methods'}
+let view='brief', group=0, current='', range='1y', serial=0
+const num=(v,n=2,s=false)=>v==null?'N/A':((v<0&&Math.abs(v)*10**n>=0.5)?'−':(s&&v>0&&v*10**n>=0.5)?'+':'')+Math.abs(v).toLocaleString('en-US',{minimumFractionDigits:n,maximumFractionDigits:n})
+const money=v=>v==null?'N/A':'$'+num(v,0)
+const pct=(v,n=2)=>v==null?'N/A':num(v,n,true)+'%'
+const tone=v=>v==null?'muted':v>0?'up':v<0?'down':'muted'
+const valid=k=>M[k].status==='ok'
+const links=(url,text)=>`<a href="${esc(url)}" rel="noopener noreferrer" target="_blank">${esc(text)} ${ico('external')}</a>`
+const jump=(v,t)=>`<button class="link" data-nav="${v}">${t} ${ico('arrow')}</button>`
+const day=(s,o={month:'short',day:'numeric'})=>s?new Date(s+'T12:00:00Z').toLocaleDateString('en-US',{...o,timeZone:'UTC'}):'Unavailable'
+const value=(r,v=r.value,delta=false)=>{
+ if(v==null)return 'N/A'
+ let u=r.unit,n=r.dp
+ if(r.op==='range'&&!delta&&v===r.value)return `${num(r.lo,2)}–${num(v,2)}%`
+ if(delta&&u==='%')return num(v,2,true)+' pp'
+ if(delta&&u==='K'&&r.id==='jobs')return num(v,0,true)+'K'
+ if(u[0]==='$')return (v<0?'−':delta&&v>0?'+':'')+'$'+num(Math.abs(v),n)+u.slice(1)
+ return num(v,n,delta||r.op==='delta'||r.op==='jobs3'||r.op==='spread')+(u==='idx'?(delta?' pts':''):u==='bp'?' bp':u)
+}
+function labelDate(r){return !r.date?'Unavailable':r.freq==='D'||r.freq==='W'?day(r.date):r.period}
+function showPoint(r,v){return r.op==='range'?num(v,2)+'%':value(r,v)}
+function activeButton(id,label,active,what='group'){return `<button data-${what}="${id}" class="${active?'on':''}" aria-pressed="${active}">${label}</button>`}
+function intro(label,title,body){
+ const good=D.good,total=Object.keys(M).length
+ return `<section class="intro"><div class="row kicker"><span class="eyebrow">${esc(label)}</span><button data-nav="data" class="cover ${good<total?'warn':''}"><i class="dot"></i>${good} / ${total} indicators available ${ico('next')}</button></div><h1>${esc(title)}</h1>${body?`<p>${esc(body)}</p>`:''}</section>`
+}
+function splitPoints(points,f='D'){
+ let groups=[[]],previous
+ for(let i=0;i<points.length;i++){
+   let [t,v]=points[i], gap=previous&&f!=='D'&&((Date.parse(t)-Date.parse(previous))/86400000)>({M:40,Q:100,A:370,W:10}[f]||1e5)
+   if((gap||v==null)&&groups.at(-1).length)groups.push([])
+   if(v!=null)groups.at(-1).push(i)
+   previous=t
+ }
+ return groups.filter(g=>g.length)
+}
+function spark(points,color='#147e73',freq='D'){
+ const vs=points.map(p=>p[1]).filter(v=>v!=null)
+ if(vs.length<2)return '<span class="spark"></span>'
+ const id='s'+(++serial),lo=Math.min(...vs),hi=Math.max(...vs)
+ const x=i=>2+102*i/(points.length-1),y=i=>hi===lo?20:33-28*(points[i][1]-lo)/(hi-lo)
+ const lines=splitPoints(points,freq).map(g=>{
+   const d='M'+g.map(i=>x(i).toFixed(1)+','+y(i).toFixed(1)).join('L')
+   return `<path d="${d}L${x(g.at(-1))},38H${x(g[0])}Z" fill="url(#${id})"/><path d="${d}" fill="none" stroke="${color}" stroke-linejoin="round" stroke-width="1.7" vector-effect="non-scaling-stroke"/><circle cx="${x(g.at(-1))}" cy="${y(g.at(-1))}" r="2.2" fill="${color}"/>`
+ }).join('')
+ return `<svg class="spark" aria-hidden="true" viewBox="0 0 108 39" preserveAspectRatio="none"><defs><linearGradient x1="0" y1="0" x2="0" y2="1" id="${id}"><stop stop-color="${color}" stop-opacity=".14"/><stop offset="1" stop-color="${color}" stop-opacity=".01"/></linearGradient></defs>${lines}</svg>`
+}
+function tile(k,title,info,color){
+ const r=M[k],ok=valid(k)
+ const val=ok?value(r):`<span class="no">${r.status==='late'?'Older data':'Unavailable'}</span>`
+ const points=!ok?[]:r.series.slice(-({M:13,Q:9,D:50,W:13}[r.freq]))
+ const key=`data-id="${k}"`
+ return `<button class="tile" ${key}><div class="row top">${esc(title)} ${ico('next')}</div><div class="row"><span class="quote ${k==='target'?'range':''}">${val}</span>${spark(points,color,r?.freq)}</div><div class="pair"><span>${labelDate(r)}</span><span>${ok?esc(info):'See details'}</span></div></button>`
+}
+function datebox(d){return `<div class="day"><span>${day(d,{month:'short'})}</span><strong>${day(d,{day:'numeric'})}</strong></div>`}
+const clock=x=>x.time?`${+x.time.split(':')[0]%12||12}:${x.time.split(':')[1]} ${+x.time.split(':')[0]>=12?'PM':'AM'} ET`:'Check release time'
+function releaseMini(){return D.events.length?D.events.slice(0,4).map((e,i)=>`<button class="event" data-event="${i}">${datebox(e.date)}<div><b>${esc(e.name)}</b><small>${day(e.date,{weekday:'long'})} · ${clock(e)}</small></div>${ico('next')}</button>`).join(''):'<p class="empty">No confirmed dates returned. Check the linked agency calendars.</p>'}
+function compareReport(){
+ if(!D.baseline)return ''
+ const refs=Object.entries(D.baseline.readings)
+ const rows=refs.map(([k,old])=>{
+  const r=M[k]
+  const prior=r.op==='range'?`${num(old.lo)}–${num(old.value)}%`:value(r,old.value)
+  const difference=r.value-old.value
+  const delta=r.op==='range'?'Upper bound '+value(r,difference,true):value(r,difference,true)
+  return `<button class="ref-row" data-id="${k}"><span>${esc(r.name)}</span><span>${prior}<small>${esc(old.period)}</small></span><span>${value(r)}<small>${esc(r.period)}</small></span><span>${delta}</span></button>`
+ }).join('')
+ return `<details class="panel fundsummary comparison"><summary>What changed since the ${day(D.baseline.asof,{month:'short',day:'numeric',year:'numeric'})} briefing?</summary>
+ <p class="note">Compare today’s report with the first successful report saved that month. Differences reflect new releases and revisions. Rate changes are in percentage points (pp). The Fed comparison uses the upper bound.</p>
+ <div class="ref-row small"><span>Indicator</span><span>Earlier</span><span>Latest</span><span>Change</span></div>${rows}</details>`
+}
+function briefing(){
+ const prev=k=>M[k].prior==null?'Prior unavailable':'Prior '+showPoint(M[k],M[k].prior)
+ const cards=[['gdp','Real GDP · annualized',prev('gdp')],['cpi','CPI · annual',valid('cpi_m')&&M.cpi_m.date===M.cpi.date?pct(M.cpi_m.value)+' monthly':prev('cpi'),'#b16434'],['unemp','Unemployment',prev('unemp'),'#42749b'],['jobs','Payroll change',valid('jobs3')?'3-mo avg '+value(M.jobs3):prev('jobs')],
+ ['pce','PCE · annual',valid('core')&&M.core.date===M.pce.date?'Core '+value(M.core):prev('pce'),'#b16434'],['target','Fed target rate',valid('eff')?'Effective '+value(M.eff):'Upper bound trend','#42749b'],['t10','10-year Treasury',valid('curve')&&M.t10.date===M.curve.date?'10Y−2Y '+value(M.curve):prev('t10'),'#42749b'],['mortgage','30-year mortgage',prev('mortgage'),'#42749b']]
+ return intro('U.S. economy · '+day(D.asof,{year:'numeric',month:'short',day:'numeric'}),R.lead,R.summary)+
+ (D.good<Object.keys(M).length?`<div class="warning">Partial report. ${Object.keys(M).length-D.good} economic indicator(s) missing or out of date. ${jump('data','Review coverage')}</div>`:'')+
+ `<div class="tiles">${cards.map(a=>tile(...a)).join('')}</div>
+ <div class="split"><section class="panel"><div class="row heading"><h2>What the numbers mean</h2>${jump('economy','See all indicators')}</div>
+ ${R.cross.map(([label,b,desc,k])=>`<button class="digest" ${k==='markets'?'data-nav="markets"':`data-id="${k}"`}><span class="label">${esc(label)}</span><p><b>${esc(b)}</b> ${esc(desc)}</p>${ico('next')}</button>`).join('')||'<p class="empty">Too few matched readings for comparisons.</p>'}</section>
+ <section class="panel"><div class="row heading"><h2>What to watch</h2>${jump('calendar','Full calendar')}</div>${releaseMini()}</section></div>${compareReport()}`
+}
+function mini(name,v,k,caption=''){
+ const t=k?'button':'div'
+ return `<${t} class="mini" ${k?`data-id="${k}"`:''}><span>${esc(name)}</span><strong>${esc(v)}</strong>${caption?`<small>${esc(caption)}</small>`:''}</${t}>`
+}
+function story(x){return `<article class="story"><h3>${esc(x.title)}</h3><p>${esc(x.body)}</p><div class="chips">${x.keys.filter(k=>valid(k)).map(k=>`<button data-id="${k}">${esc(M[k].name)} ${value(M[k])}</button>`).join('')}</div></article>`}
+function indrow(r){
+ const date=labelDate(r)
+ return `<button class="indrow" data-id="${r.id}"><span><b>${esc(r.name)}</b><small>${esc(r.basis)}</small></span><span class="val">${value(r)}<small class="${r.status==='ok'?'':'down'}">${r.status==='late'?'Old · ':''}${date}</small></span><span>${value(r,r.move,true)}<small>${r.horizon}</small></span>${spark(r.series.slice(-28),'#147e73',r.freq)}${ico('next')}</button>`
+}
+function indicators(){
+ const related=R.links.filter(x=>x.group===group)
+ return intro('Indicator guide',D.groups[group],'Select any reading for the history, calculation, prior value and original source. Changes in rates use percentage points (pp) or basis points (bp).')+
+ `<div class="subnav">${D.groups.map((x,i)=>activeButton(i,x,i===group)).join('')}</div>
+ <div class="split indview"><section class="panel indicatorlist"><div class="row heading"><h2>${D.groups[group]}</h2>${group===3?jump('money','View yield curve'):`<button class="link" data-find>Find an indicator ${ico('search')}</button>`}</div>
+ <div class="sub"><span>Indicator</span><span>Latest</span><span>Change</span><span class="opt">Recent trend</span><span class="opt"></span></div>
+ ${Object.values(M).filter(r=>r.group===group).map(indrow).join('')}</section>
+ <section class="panel aside"><div class="heading"><h2>How to read these together</h2></div>${related.map(story).join('')||'<p class="empty">Not enough current data for a joint reading. Open each indicator to see the available history.</p>'}</section></div>`
+}
+function curve(){
+ const c=D.curve
+ if(!c.latest)return '<p class="empty">The five maturities need a common observation date.</p>'
+ const data=c.latest.values.concat(c.prior?.values||[]),lo=Math.floor(Math.min(...data)*4)/4-.15,hi=Math.ceil(Math.max(...data)*4)/4+.25
+ const x=i=>65+i*119,y=v=>24+(hi-v)*192/(hi-lo)
+ const path=vs=>'M'+vs.map((v,i)=>[x(i),y(v)].join(',')).join('L')
+ const prev=c.prior?`<path d="${path(c.prior.values)}" fill="none" stroke="#7694af" stroke-dasharray="6 5" stroke-width="2.4"/>`:''
+ const dots=c.latest.values.map((v,i)=>`<circle cx="${x(i)}" cy="${y(v)}" r="5" stroke="white" stroke-width="2" fill="#007664"/><text x="${x(i)}" y="${y(v)-13}" text-anchor="middle" font-weight="600" font-size="14" fill="#075749">${num(v)}%</text><text x="${x(i)}" y="240" text-anchor="middle" fill="#526c79" font-size="14">${['3 mo','2 yr','5 yr','10 yr','30 yr'][i]}</text>`).join('')
+ return `<div class="small"><i class="leg"></i>${c.latest.period} &nbsp; ${c.prior?`<i class="leg alt"></i>${c.prior.period}`:''}</div><div class="curve"><svg viewBox="0 0 590 250" role="img" aria-label="Treasury yields for five maturities plotted at equal intervals">${[0,.25,.5,.75,1].map(u=>`<path d="M49 ${24+u*192}h520" stroke="#dde7ea"/><text x="41" text-anchor="end" y="${29+u*192}" font-size="12" fill="#536978">${num(hi-u*(hi-lo),1)}%</text>`).join('')}${prev}<path d="${path(c.latest.values)}" fill="none" stroke="#007664" stroke-width="3"/>${dots}</svg></div>
+ <p class="small">Equal spacing by maturity. Both lines use dates shared across all five yields.</p>
+ <div class="chips">${c.ids.map(k=>`<button data-id="${k}">${M[k].name}</button>`).join('')}</div>`
+}
+function moneyView(){
+ return intro('Dollar financing','What money costs','The overnight policy rate, Treasury yields and borrowing costs can move in different directions.')+
+ `<div class="smallcards">${['target','eff','t10','mortgage'].map(k=>mini(M[k].name,valid(k)?value(M[k]):'Unavailable',k,M[k].period)).join('')}</div>
+ <div class="grid2 fundsummary"><div><section class="panel"><div class="heading row"><h2>U.S. Treasury yield curve</h2>${valid('curve')?`<button data-id="curve" class="link">10Y−2Y ${value(M.curve)} ${ico('next')}</button>`:''}</div>${curve()}</section>
+ <section class="panel calc" id="calculator"></section></div>
+ <section class="panel aside"><div class="row heading"><h2>Rates, inflation and liquidity</h2>${jump('economy','All rates')}</div>${R.links.filter(x=>x.group===3).map(story).join('')}
+ <div class="smallcards" style="grid-template-columns:1fr 1fr">${['real','breakeven'].map(k=>mini(M[k].name,valid(k)?value(M[k]):'Unavailable',k,M[k].period)).join('')}</div></section></div>`
+}
+function calc(){
+ if($('inflation')?.tagName==='INPUT'){
+  const a=$('principal').valueAsNumber,y=$('rate').valueAsNumber,c=$('inflation').valueAsNumber
+  if(!(a>0&&a<=1e9&&Math.abs(y)<=99&&Math.abs(c)<=99)){$('result').textContent='Enter a positive amount and a return and inflation rate between −99% and 99%.';return}
+  const value=a*(1+y/100)/(1+c/100),d=value-a
+  $('result').innerHTML=`<b>${money(value)} in today’s dollars</b>The balance would reach ${money(a*(1+y/100))}. After inflation, purchasing power would ${Math.abs(d)<0.5?'stay about the same':(d>0?'rise':'fall')+' by '+money(Math.abs(d))} (${pct(d/a*100)}).`
+  return
+ }
+ const amount=$('principal').valueAsNumber,rate=$('rate').valueAsNumber,n=12*Number($('years').value)
+ const pay=r=>r===0?amount/n:amount*(r/1200)/(-Math.expm1(-n*Math.log1p(r/1200)))
+ $('result').innerHTML=amount>0&&amount<=1e9&&rate>=0&&rate<=99?`<b>${money(pay(rate))} / month</b>At ${num(rate+1)}% the payment would rise by ${money(pay(rate+1)-pay(rate))} a month.`:'Enter a positive loan amount and an annual rate from 0% to 99%.'
+}
+
+
+let basket='main'
+const marketGroups={main:'Global assets',income:'Bonds & alternatives',sector:'U.S. sectors'}
+const groupOf=r=>r.sector?'sector':['SPY','VTI','IWM','QQQ','VEA','VWO'].includes(r.ticker)?'main':'income'
+function marketView(){
+ const tickers=F.rows.filter(r=>groupOf(r)===basket)
+ const top=['t10','usd','oil','vix'].filter(k=>M[k]).map(k=>mini(M[k].name,valid(k)?value(M[k]):'N/A',k,labelDate(M[k]))).join('')
+ const hint={main:'Compare small caps with the S&P 500. Smaller companies can be more sensitive to financing costs. Check developed and emerging markets to see whether a move extends outside the U.S.',income:'Compare Treasury funds with corporate bonds. Longer bonds tend to react more to rate changes. High-yield funds also reflect the risk that borrowers may struggle to pay.',sector:'Look at which industries are moving together. If utilities and staples rise while industrials fall, check borrowing costs and factory output before drawing a conclusion.'}
+ return intro('Across markets','How financial markets are moving','The four readings below come from the economic report. Fund prices update separately through TradingView and may be delayed.')+
+ `<div class="smallcards">${top}</div>
+ <section class="panel fundsummary"><div class="subnav">${Object.entries(marketGroups).map(([k,n])=>activeButton(k,n,k===basket,'basket')).join('')}</div>
+ <p class="note" style="margin:0 0 12px">${hint[basket]}</p>
+ <div id="tv-container" class="tradingview-widget-container">
+ <div class="tradingview-widget-container__widget"></div>
+ <div class="tradingview-widget-copyright"><a href="https://www.tradingview.com/markets/?utm_source=www.tradingview.com&amp;utm_medium=widget_new&amp;utm_campaign=market-quotes" rel="noopener nofollow" target="_blank"><span class="blue-text">Market summary</span></a><span class="trademark"> by TradingView</span></div></div>
+ <p class="note" id="tv-note">If a quote is unavailable or the panel is blocked, open the fund directly on TradingView.</p>
+ <div class="chips">${tickers.map(r=>`<a class="chip" href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">${esc(r.ticker)} · ${esc(r.name)}</a>`).join('')}</div>
+ </section><p class="note">Quote times vary by exchange. Funds can differ from their benchmarks. Confirm any trade price with your broker.</p>`
+}
+function mountQuotes(){
+ const items=F.rows.filter(r=>groupOf(r)===basket)
+ const tag=document.createElement('script')
+ tag.async=true
+ tag.type='text/javascript'
+ tag.src='https://s3.tradingview.com/external-embedding/embed-widget-market-quotes.js'
+ tag.textContent=JSON.stringify({width:'100%',height:142+items.length*48,locale:'en',colorTheme:'light',showSymbolLogo:true,isTransparent:false,showChart:true,symbolsGroups:[{name:marketGroups[basket],symbols:items.map(r=>({name:r.symbol,displayName:r.name}))}]})
+ tag.onerror=()=>{if($('tv-note'))$('tv-note').textContent='The quote panel could not load. Use the direct fund links below.'}
+ $('tv-container').appendChild(tag)
+}
+function calendarView(){
+ return intro('Selected releases · as of '+day(D.asof,{month:'long',day:'numeric',year:'numeric'}),'What to watch next','Times are Eastern. Select an event to check the source schedule. This list captures selected events known when the report was created. Dates can change.')+
+ `<section class="panel"><div class="row heading"><h2>Upcoming releases</h2><div class="flex" style="flex-wrap:wrap">${Object.entries(D.calendarLinks).map(([k,url])=>links(url,k)).join(' ')}</div></div>`+
+ (D.events.map(e=>`<a target="_blank" rel="noopener noreferrer" class="calrow" href="${esc(e.url)}">${datebox(e.date)}<div><b>${esc(e.name)}</b><small>${day(e.date,{year:'numeric',weekday:'short',month:'long',day:'numeric'})} · ${clock(e)}</small></div><p>${esc(e.why)}</p>${ico('external')}</a>`).join('')||'<p class="empty">No future dates were returned. Use the agency calendar links above.</p>')+'</section>'
+}
+function notesView(){
+ const errors=Object.values(M).filter(r=>r.status!=='ok')
+ const holes=Object.values(M).filter(r=>r.status==='ok'&&r.notes.length)
+ const vendors=Array.from(new Set(Object.values(M).flatMap(r=>r.sources)))
+ return intro('Coverage & methodology','How to verify this report','The website checks data sources at 9:17 AM, 1:17 PM and 6:17 PM Eastern each day. An update can arrive later. If a check fails, the previous report stays online.')+
+ `<div class="grid2"><section class="panel aside notes"><div class="row heading"><h2>Coverage</h2><button class="outline" data-export>${ico('save')}Export CSV</button></div>
+ <div class="smallcards" style="grid-template-columns:1fr 1fr">${mini('Economic readings',D.good+' / '+Object.keys(M).length,'',D.seriesCount+' source series')}${mini('Market symbols',F.rows.length,'','Via TradingView')}</div>
+ <p>Retrieved ${D.stamp}. Indicators refer to the observations shown beside each value. GDP describes a quarter. Unemployment describes a month. Market quotes have separate timestamps.</p>
+ <p>Inputs from ${esc(vendors.join(', '))} and ${esc(F.source)}. For each indicator, open the detail view to see the calculation and source.</p>
+ <h3>Quality checks</h3>
+ ${errors.length?`<p>Excluded from the text assessment and headline values</p><div class="chips">${errors.map(r=>`<button data-id="${r.id}">${r.name} · ${r.status==='late'?'past cutoff':'unavailable'}</button>`).join('')}</div>`:'<p>All current economic readings meet the freshness checks.</p>'}
+ ${holes.length?`<p>Gaps in prior periods or chart history</p><div class="chips">${holes.map(r=>`<button data-id="${r.id}">${r.name}</button>`).join('')}</div>`:''}
+ <p>The report excludes series with no usable value or a latest reference period more than 10 days old for daily data, 22 for weekly, 78 for monthly, 145 for quarterly and 550 for annual. The clock starts at period end. These are warning thresholds, not release deadlines. A delayed release can still fall inside a threshold.</p>
+ <h3>Market quotes</h3>
+ <p>TradingView hosts the fund quotes under its own data terms. The market view connects to TradingView when opened. Some instruments can be delayed or unavailable. CSV export covers economic indicators.</p>
+ <h3>Source links</h3><p>${links('https://fred.stlouisfed.org/','FRED')} · ${links('https://www.bea.gov/','BEA')} · ${links('https://www.bls.gov/','BLS')} · ${links('https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?data=yield','Treasury')} · ${links('https://www.federalreserve.gov/faqs/economy_14400.htm','Fed inflation objective')}</p>
+ <p>${links('https://fred.stlouisfed.org/series/BAMLH0A0HYM2','ICE high-yield spreads')} are available separately under their own terms. The funding spread in this report compares short-term commercial paper with Treasury bills.</p></section>
+ <section class="panel aside notes"><h2>Reading the numbers</h2>
+ <h3>Rates and changes</h3><p>A rise from 3% to 4% is one percentage point (pp), or 100 basis points (bp). K, M, B and T mean thousand, million, billion and trillion. Currency figures use U.S. dollars. SA means seasonally adjusted.</p>
+ <h3>Growth and prices</h3><p>Growth rates compare calendar periods exactly. Annualized quarterly GDP compounds the quarter’s change four times. Consumer inflation uses unadjusted CPI for annual changes and adjusted CPI for monthly changes. PCE is the price index for personal consumption expenditures. The Fed’s 2% objective applies to headline PCE over the longer run.</p>
+ <h3>What counts as momentum?</h3><p>Monthly indicators compare three months, quarterly indicators one quarter, weekly indicators four weeks and daily indicators 20 available observations. The industry and core prices comparison requires a common month and uses 0.05 percentage points as a descriptive threshold. A change in direction alone does not identify a cause.</p>
+ <h3>History and missing data</h3><p>A percentile compares the current reading with the preceding five years, or 20 for annual data. Ties receive half weight. A z-score expresses the gap from the historical mean in sample standard deviations. Both require adequate history. A high percentile can describe either strength or stress.</p>
+ <p>Calculations use unrounded data and the latest revisions. Daily charts thin older observations to one per week. Older readings can change with revisions. A monthly comparison, when available, shows headline figures as originally displayed. The other history charts use the latest revisions.</p>
+ <h3>Scope and sharing</h3><p>The narrative uses conditional rules based on reported figures. No recession probability, return forecast or personalized advice is implied. Market summaries use exchange-traded funds as proxies. Check third-party data terms before commercial redistribution.</p>
+ <p>Credit and market sources include the Chicago and St. Louis Federal Reserve Banks, Freddie Mac’s Primary Mortgage Market Survey and the Cboe Volatility Index. Rights belong to the respective providers. ${links('https://fred.stlouisfed.org/legal/','Data notices')}</p>
+ <p>This noncommercial briefing uses economic data retrieved from FRED, Federal Reserve Bank of St. Louis, and other listed providers. The International Monetary Fund supplies copper data. Review the ${links('https://fred.stlouisfed.org/docs/api/terms_of_use.html','FRED API Terms of Use')}.</p>
+ </section></div>`
+}
+function render(scroll=true){
+ $('tabs').innerHTML=Object.entries(pages).map(([k,label])=>`<button data-nav="${k}" class="${k===view?'active':''}" ${k===view?'aria-current="page"':''}>${label}</button>`).join('')+`<span class="datebar">${esc(D.stamp)}</span>`
+ $('root').innerHTML=({brief:briefing,economy:indicators,money:moneyView,markets:marketView,calendar:calendarView,data:notesView})[view]()
+ if(view==='money')selectCost('saving')
+ if(view==='markets')mountQuotes()
+ if(scroll)window.scrollTo(0,0)
+ const active=$('tabs').querySelector('.active')
+ if(active.offsetLeft+$('tabs').offsetWidth*0.14<$('tabs').scrollLeft||active.offsetLeft+active.offsetWidth>$('tabs').clientWidth+$('tabs').scrollLeft)$('tabs').scrollLeft=active.offsetLeft-50
+ $('foot').innerHTML=`<div class="row"><span>Checked ${D.stamp} &nbsp; · &nbsp; ${D.good} of ${Object.keys(M).length} readings available</span><button class="link" data-nav="data">Methods, coverage and sources ${ico('arrow')}</button></div><p>This product uses the FRED® API but is not endorsed or certified by the Federal Reserve Bank of St. Louis. &nbsp; <a target="_blank" rel="noopener noreferrer" href="https://fred.stlouisfed.org/docs/api/terms_of_use.html">FRED API terms</a></p>`
+}
+function navigate(k){
+ $('modal').close()
+ const viewBefore=view
+ view=k
+ if(k==='economy')group=viewBefore==='money'?3:0
+ render()
+}
+function show(html){
+ $('inside').innerHTML=html
+ if(!$('modal').open)$('modal').showModal()
+ $('modal').scrollTop=0
+}
+const closeButton=`<button class="close" aria-label="Close detail" data-close>${ico('close')}</button>`
+function findItem(){
+ show(`<div class="searchbox">${ico('search')}<input autofocus id="query" aria-label="Search indicators and funds" placeholder="Search GDP, wages, mortgage, SPY…" autocomplete="off">${closeButton}</div><div id="found"></div>`)
+ const update=()=>{
+  const q=$('query').value.trim().toLowerCase().split(/\s+/)
+  const match=s=>q.every(word=>s.toLowerCase().includes(word))
+  const x=Object.values(M).filter(r=>match([r.name,r.sid,r.agency,D.groups[r.group],r.meaning].join(' '))).sort((a,b)=>Number(match(b.name+' '+b.sid))-Number(match(a.name+' '+a.sid))).map(r=>`<button class="searchitem" data-id="${r.id}"><span><b>${r.name}</b><small>${D.groups[r.group]} · ${r.sid}</small></span><span>${value(r)}<small>${r.status==='late'?'Older data · ':''}${r.period}</small></span></button>`)
+  const y=F.rows.filter(r=>match(r.ticker+' '+r.name+' ETF')).map(r=>`<button class="searchitem" data-fund="${r.ticker}"><span><b>${r.ticker} · ${r.name}</b><small>Exchange-traded fund</small></span><span>TradingView ${ico('next')}</span></button>`)
+  $('found').innerHTML=x.concat(y).join('')||'<p class="empty">No match. Try a source ID or a fund symbol.</p>'
+ }
+ update()
+ $('query').focus()
+ $('query').oninput=update
+ $('query').onkeydown=e=>{if(e.key==='Enter'){$('found').querySelector('button')?.click();e.preventDefault()}}
+}
+const FORMULAS={
+ level:'Reported level.',yoy:'100 × (level / level one year earlier − 1).',mom:'100 × (level / prior month − 1).',
+ qann:'100 × [(current quarter / previous quarter)⁴ − 1].',mann:'100 × [(current month / three months earlier)⁴ − 1].',
+ delta:'Current payroll level less the previous month, in thousands.',jobs3:'Payroll level less the level three months earlier, divided by three.',
+ millions:'Reported thousands divided by 1,000.',billions:'Reported millions divided by 1,000.',trillions:'Reported millions divided by 1,000,000.',
+ thousands:'Number of filings divided by 1,000.',range:'Lower and upper limits on the same date. Comparisons and historical statistics use the upper bound.',
+ spread:'First series less second series on matched dates, multiplied by 100 to convert percentage points into basis points.',
+ realpay:'Annual percent change in average hourly earnings divided by adjusted CPI, using the same months in both series.'
+}
+function historyGraph(r){
+ let s=r.series
+ if(r.date&&range!=='all'){
+  const cut=new Date(r.date)
+  cut.setUTCFullYear(cut.getUTCFullYear()-(range==='3y'?3:1))
+  s=s.filter(([t])=>t>=cut.toISOString().slice(0,10))
+ }
+ const vals=s.map(p=>p[1]).filter(x=>x!=null)
+ if(vals.length<2){$('graph').innerHTML='<p class="empty">Not enough observations for a chart over this period.</p>';return}
+ const first=Date.parse(s[0][0]),last=Date.parse(s.at(-1)[0]),min=Math.min(...vals),max=Math.max(...vals),pad=(max-min)*.1||.5
+ const bottom=min-pad,top=max+pad
+ const x=i=>79+549*(Date.parse(s[i][0])-first)/Math.max(1,last-first), y=v=>15+175*(top-v)/(top-bottom)
+ const ticks=[0,.25,.5,.75,1].map(p=>{
+  const v=bottom+(top-bottom)*p
+  return `<path d="M74 ${y(v)}H637" stroke="#dce6ea"/><text x="69" y="${y(v)+4}" fill="#526b7b" font-size="12" text-anchor="end">${num(v,top-bottom>100?0:top-bottom>20?1:2)}</text>`
+ }).join('')
+ const axis=[0,.33,.66,1].map((p,i)=>`<text x="${79+549*p}" y="212" text-anchor="${['start','middle','middle','end'][i]}" fill="#476476" font-size="12">${day(new Date(first+(last-first)*p).toISOString().slice(0,10),last-first>86400000*260?{month:'short',year:'numeric'}:{month:'short',day:'numeric'})}</text>`).join('')
+ const paths=splitPoints(s,r.freq).map(a=>{
+  const d='M'+a.map(i=>[x(i).toFixed(2),y(s[i][1]).toFixed(2)].join(',')).join('L')
+  return `<path d="${d}" stroke="#00796c" stroke-width="2.1" fill="none" stroke-linejoin="round"/><circle r="3" fill="#00796c" cx="${x(a.at(-1))}" cy="${y(s[a.at(-1)][1])}"/>`
+ }).join('')
+ const zero=bottom<0&&top>0?`<path d="M74 ${y(0)}H637" stroke="#789498" stroke-dasharray="4 3"/>`:''
+ $('graph').innerHTML=`<div id="hint"></div><svg id="hist" role="img" aria-label="${esc(r.name)} trend" viewBox="0 0 650 222">${ticks}${axis}${zero}${paths}<line id="rule" stroke="#47778d" y1="12" y2="193" stroke-dasharray="3 3"/><circle id="point" fill="#008778" stroke="white" stroke-width="2" r="5"/></svg>`
+ const hover=i=>{
+   $('hint').textContent=day(s[i][0],{day:'numeric',month:'short',year:'numeric'})+' · '+(r.op==='range'?'Upper limit ':'')+showPoint(r,s[i][1])
+   for(let a of ['x1','x2'])$('rule').setAttribute(a,x(i))
+   $('point').setAttribute('cx',x(i));$('point').setAttribute('cy',y(s[i][1]))
+ }
+ hover(s.length-1)
+ $('hist').onpointermove=e=>{
+  const b=$('hist').getBoundingClientRect(),px=650*(e.clientX-b.left)/b.width
+  let best=s.length-1
+  s.forEach((p,i)=>{if(p[1]!=null&&Math.abs(x(i)-px)<Math.abs(x(best)-px))best=i})
+  hover(best)
+ }
+ $('hist').onpointerleave=()=>hover(s.length-1)
+}
+function metricDetail(k,repaint=false){
+ current=k
+ const r=M[k]
+ if(!repaint)range=r.freq==='A'||r.freq==='Q'?'all':'1y'
+ const yr=r.freq==='A'?20:5
+ const info=R.links.find(a=>a.group===r.group&&a.keys.includes(k))||R.links.find(a=>a.keys.includes(k))
+ const history=r.pct!=null?`This reading is at percentile ${num(r.pct,1)} among ${r.n} earlier readings in the prior ${yr} years. A high percentile indicates a high reading relative to this series.`:`History is too short for a ${yr}-year comparison.`
+ const sources=r.sid.split(',').map(s=>links('https://fred.stlouisfed.org/series/'+s,s)).join(' · ')+(r.sources.join(' ').includes('Treasury')?' · '+links('https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?data=yield','Treasury'):'')
+ show(`<div class="row"><span class="eyebrow">${D.groups[r.group]} &nbsp; / &nbsp; ${{D:'Daily',W:'Weekly',M:'Monthly',Q:'Quarterly',A:'Annual'}[r.freq]}</span>${closeButton}</div>
+ <h2>${r.name}</h2><p class="note">${r.meaning}</p>${r.notes.map(t=>`<p class="warning">${t}</p>`).join('')}
+ <div class="row modalrow"><div><b class="mega">${value(r)}</b><small>${r.period} · ${r.basis}</small></div><div class="subnav">${(r.freq==='A'?['all']:['1y','3y','all']).map(t=>activeButton(t,t==='all'?'All':t.toUpperCase(),t===range,'range')).join('')}</div></div>
+ <div class="graph" id="graph"></div>
+ <div class="smallcards">${mini('Prior value',r.prior==null?'N/A':showPoint(r,r.prior),null,r.priorDate)}${mini('Latest change',value(r,r.change,true))}${mini('Over '+r.horizon,value(r,r.move,true),null,r.baseDate)}${mini('Z-score',r.z==null?'N/A':num(r.z,2,true))}</div>
+ <p class="note">${history}</p>${info&&valid(k)?`<div style="margin-top:13px">${story(info)}</div>`:''}
+ <div class="source"><b>Calculation</b> &nbsp;${FORMULAS[r.op]}<p style="margin-top:7px">${r.agency} · ${esc(r.sources.join(', '))} · ${sources}</p></div>`)
+ historyGraph(r)
+}
+function showFund(t){
+ const r=F.rows.find(x=>x.ticker===t)
+ if(!r)return
+ show(`<div class="row"><span class="eyebrow">${esc(marketGroups[groupOf(r)])} · ${esc(t)}</span>${closeButton}</div><h2>${esc(r.name)}</h2>
+ <p class="note">See the latest price, return history and fund details in TradingView. Quotes may be delayed.</p>
+ <div class="chips"><button data-compare="${esc(groupOf(r))}">Compare funds</button>${links(r.url,t+' on TradingView')}</div>`)
+}
+function releaseDetail(i){
+ const e=D.events[i]
+ show(`<div class="row"><span class="eyebrow">${day(e.date,{weekday:'long',year:'numeric',month:'short',day:'numeric'})} · ${clock(e)}</span>${closeButton}</div><h2>${e.name}</h2><p class="note">${e.why}</p><div class="chips">${({minutes:['target','eff','core'],fed:['target','eff'],gdp:['gdp','spend'],pce:['pce','core'],cpi:['cpi','cpi_m'],jobs:['jobs','unemp'],jolts:['openings','unemp'],trade:['trade','usd'],ppi:['ppi'],claims:['claims4'],industrial:['industrial'],retail:['retail'],starts:['starts']}[e.kind]||[]).map(k=>`<button data-id="${k}">${M[k].name} · ${valid(k)?value(M[k]):'N/A'}</button>`).join('')}</div><div class="source">${links(e.url,'Check official schedule')} &nbsp; Scheduled dates can change.</div>`)
+}
+function exportCSV(){
+ const a=[['Report date','Group','Indicator','Reference date','Value','Units','Basis','Previous','Change','Change units','Status','Source ID','Provider','Lower bound if range','Source access','Retrieved ET']]
+ Object.values(M).forEach(r=>a.push([D.asof,D.groups[r.group],r.name,r.date,r.value,r.unit,r.basis,r.prior,r.change,r.unit==='%'?'pp':r.unit,r.status,r.sid,r.agency,r.lo,r.sources.join(' + '),D.updatedAt]))
+ const s=a.map(r=>r.map(v=>'"'+String(v??'').replaceAll('"','""')+'"').join(',')).join('\r\n')
+ const url=URL.createObjectURL(new Blob(['\uFEFF'+s],{type:'text/csv;charset=utf-8'})),aTag=document.createElement('a')
+ aTag.href=url;aTag.download='Economic_Data_'+D.asof+'.csv';document.body.appendChild(aTag);aTag.click();aTag.remove();setTimeout(()=>URL.revokeObjectURL(url),5000)
+}
+$('finder').innerHTML=ico('search')+'<span class="txt">Find a metric</span><kbd>/</kbd>'
+const hosted=!D.archived&&['https:','http:'].includes(location.protocol)
+const shareText=()=>ico('share')+'<span class="txt">Copy link</span>'
+$('refresh').innerHTML=shareText()
+if(!hosted)$('refresh').style.display='none'
+$('refresh').onclick=async()=>{
+ const link=location.origin+location.pathname
+ try{
+  await navigator.clipboard.writeText(link)
+  $('refresh').innerHTML='Copied'
+  setTimeout(()=>{$('refresh').innerHTML=shareText()},2000)
+ }catch(_){
+  show(`<div class="row"><h2>Share this briefing</h2>${closeButton}</div><p>Select and copy the website address.</p><input aria-label="Website address" style="width:100%" readonly value="${esc(link)}">`)
+ }
+}
+function checkAge(){
+ if(!hosted)return
+ const hrs=(Date.now()-Date.parse(D.updatedAt))/3600000
+ $('age').innerHTML=hrs>30?`<p class="warning">Refresh overdue. The last successful report is ${Math.floor(hrs)} hours old. Check the observation dates and original sources before relying on these figures.</p>`:''
+}
+let checking=false,lastCheck=0
+async function checkForUpdate(){
+ checkAge()
+ if(!hosted||document.hidden||checking||Date.now()-lastCheck<60000)return
+ checking=true
+ lastCheck=Date.now()
+ try{
+  const resp=await fetch('./updated.json',{cache:'no-store',signal:AbortSignal.timeout(12000)})
+  if(!resp.ok)throw new Error('Update unavailable')
+  const next=await resp.json()
+  const ts=Date.parse(next.updatedAt)
+  if(ts>Date.parse(D.updatedAt)){
+   const link=new URL(location.href)
+   const seen=Number(link.searchParams.get('report'))
+   link.searchParams.set('report',String(ts))
+   if(view==='brief'&&!$('modal').open&&seen!==ts&&window.scrollY<30)location.replace(link.href)
+   else $('update').innerHTML=`<p class="warning">A newer report is available. <a href="${esc(link.href)}">Open the update</a></p>`
+  }else $('update').innerHTML=''
+ }catch(e){
+  $('update').innerHTML='<p class="warning">Unable to check for updates. You are reading the report dated '+esc(D.stamp)+'.</p>'
+ }finally{checking=false}
+}
+function selectCost(mode){
+ const saving=mode==='saving'
+ $('calculator').innerHTML=`<div class="subnav">${activeButton('saving','Cash & inflation',saving,'cost')}${activeButton('loan','Mortgage',!saving,'cost')}</div><h2>${saving?'What savings can buy':'Monthly mortgage payment'}</h2>
+ <p class="note">${saving?'Compare one year of interest with price changes. The example uses the 3-month Treasury yield as an illustrative annual cash return and annual CPI for inflation. Both can change.':'See how the payment on a fixed-rate loan changes when the rate moves. The principal is an example.'}</p>
+ <div class="inputs"><label class="small">${saving?'Starting cash':'Principal'} ($)<input id="principal" type="number" value="${saving?10000:300000}" min="1" max="1000000000"></label><label class="small">Annual ${saving?'return':'rate'} (%)<input id="rate" type="number" step="0.01" min="${saving?-99:0}" max="99" value="${valid(saving?'t3':'mortgage')?num(M[saving?'t3':'mortgage'].value):''}" placeholder="Enter rate"></label>
+ ${saving?`<label class="small">Inflation (%)<input id="inflation" type="number" min="-99" max="99" step="0.01" value="${valid('cpi')?num(M.cpi.value,1):''}" placeholder="Enter CPI"></label>`:`<label class="small">Years<select id="years">${[30,20,15,10].map(n=>`<option>${n}</option>`).join('')}</select></label>`}</div>
+ <div id="result" class="result" aria-live="polite"></div><p class="note">${saving?'Hypothetical purchasing power before fees and taxes. This assumes the selected rates for an entire year.':'Principal and interest only. Excludes taxes, insurance, fees and points.'}</p>`
+ calc()
+}
+
+$('mobile-stamp').textContent='Last check · '+D.stamp
+$('printbtn').innerHTML=ico('print')+'<span class="txt">Print</span>'
+$('exportbtn').innerHTML=ico('save')+'<span class="txt">CSV</span>'
+$('brand').onclick=()=>navigate('brief')
+$('printbtn').onclick=()=>window.print()
+$('finder').onclick=findItem
+$('exportbtn').onclick=exportCSV
+document.addEventListener('click',e=>{
+ if(e.target===$('modal')){$('modal').close();return}
+ const b=e.target.closest('button')
+ if(!b)return
+ const a=b.dataset
+ if(a.nav)navigate(a.nav)
+ if(a.id)metricDetail(a.id)
+ if(a.fund)showFund(a.fund)
+ if(a.group!=null){group=+a.group;render()}
+ if(a.event!=null)releaseDetail(+a.event)
+ if(a.close!=null)$('modal').close()
+ if(a.find!=null)findItem()
+ if(a.compare){basket=a.compare;navigate('markets')}
+ if(a.cost)selectCost(a.cost)
+ if(a.export!=null)exportCSV()
+ if(a.range){range=a.range;metricDetail(current,true)}
+ if(a.basket){basket=a.basket;render(false)}
+})
+document.addEventListener('input',e=>{if(['principal','rate','years','inflation'].includes(e.target.id))calc()})
+document.addEventListener('keydown',e=>{if(e.key==='/'&&!['INPUT','SELECT'].includes(e.target.tagName)&&!e.altKey&&!e.metaKey&&!e.ctrlKey){e.preventDefault();findItem()}})
+render(false)
+if(hosted){
+ checkForUpdate()
+ setInterval(checkForUpdate,900000)
+ document.addEventListener('visibilitychange',checkForUpdate)
+}
+</script>
+</body></html>
