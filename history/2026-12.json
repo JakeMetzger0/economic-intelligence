@@ -1,0 +1,110 @@
+{
+  "asof": "2026-12-29",
+  "updatedAt": "2026-12-29T18:44:37.984113-05:00",
+  "readings": {
+    "gdp": {
+      "name": "Real GDP growth",
+      "date": "2026-07-01",
+      "period": "Q3 2026",
+      "value": 4.250802618450233,
+      "lo": null,
+      "unit": "%",
+      "sid": "GDPC1",
+      "agency": "BEA",
+      "sources": [
+        "FRED API"
+      ]
+    },
+    "cpi": {
+      "name": "CPI inflation",
+      "date": "2026-11-01",
+      "period": "Nov 2026",
+      "value": 3.6770105083888227,
+      "lo": null,
+      "unit": "%",
+      "sid": "CPIAUCNS",
+      "agency": "BLS",
+      "sources": [
+        "FRED API"
+      ]
+    },
+    "unemp": {
+      "name": "Unemployment",
+      "date": "2026-11-01",
+      "period": "Nov 2026",
+      "value": 4.0,
+      "lo": null,
+      "unit": "%",
+      "sid": "UNRATE",
+      "agency": "BLS",
+      "sources": [
+        "FRED API"
+      ]
+    },
+    "jobs": {
+      "name": "Nonfarm payrolls",
+      "date": "2026-11-01",
+      "period": "Nov 2026",
+      "value": -6.0,
+      "lo": null,
+      "unit": "K",
+      "sid": "PAYEMS",
+      "agency": "BLS",
+      "sources": [
+        "FRED API"
+      ]
+    },
+    "pce": {
+      "name": "PCE inflation",
+      "date": "2026-11-01",
+      "period": "Nov 2026",
+      "value": 3.750244054824492,
+      "lo": null,
+      "unit": "%",
+      "sid": "PCEPI",
+      "agency": "BEA",
+      "sources": [
+        "FRED API"
+      ]
+    },
+    "target": {
+      "name": "Fed target range",
+      "date": "2026-12-29",
+      "period": "Dec 29, 2026",
+      "value": 4.25,
+      "lo": 4.0,
+      "unit": "%",
+      "sid": "DFEDTARL,DFEDTARU",
+      "agency": "Federal Reserve",
+      "sources": [
+        "FRED API"
+      ]
+    },
+    "t10": {
+      "name": "10-year Treasury",
+      "date": "2026-12-29",
+      "period": "Dec 29, 2026",
+      "value": 5.07,
+      "lo": null,
+      "unit": "%",
+      "sid": "DGS10",
+      "agency": "Federal Reserve",
+      "sources": [
+        "FRED API + U.S. Treasury"
+      ]
+    },
+    "mortgage": {
+      "name": "30-year mortgage",
+      "date": "2026-12-24",
+      "period": "Dec 24, 2026",
+      "value": 7.21,
+      "lo": null,
+      "unit": "%",
+      "sid": "MORTGAGE30US",
+      "agency": "Freddie Mac",
+      "sources": [
+        "FRED API"
+      ]
+    }
+  }
+}
