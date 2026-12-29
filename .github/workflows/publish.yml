@@ -1,0 +1,83 @@
+name: Economic briefing
+
+"on":
+  push:
+    branches: [main]
+    paths-ignore:
+      - "history/**"
+      - "README.md"
+  workflow_dispatch:
+  schedule:
+    - cron: "17 9,13,18 * * *"
+      timezone: "America/New_York"
+
+permissions: {}
+concurrency:
+  group: economic-briefing
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    outputs:
+      month: ${{ steps.generate.outputs.month }}
+      reference: ${{ steps.generate.outputs.reference }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Check calculations and safeguards
+        run: python3 -m unittest -v
+      - name: Retrieve and validate public statistics
+        id: generate
+        env:
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+        run: python3 build.py
+      - name: Check the browser script
+        run: |
+          python3 - <<'PY' | node --check
+          from pathlib import Path
+          text = Path('_site/index.html').read_text(encoding='utf-8')
+          print(text.split('<script>', 1)[1].split('</script>', 1)[0])
+          PY
+      - name: Package the web page
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+
+  monthly-reference:
+    needs: [build, deploy]
+    if: needs.build.outputs.reference != ''
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Record the first successful briefing of this month for future comparisons
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MONTH: ${{ needs.build.outputs.month }}
+          RECORD: ${{ needs.build.outputs.reference }}
+        run: |
+          [[ "$MONTH" =~ ^[0-9]{4}-[0-9]{2}$ ]]
+          gh api --method PUT "repos/$GITHUB_REPOSITORY/contents/history/$MONTH.json" \
+            -f message="Record $MONTH headline figures for comparisons" \
+            -f content="$RECORD" -f branch=main --silent
