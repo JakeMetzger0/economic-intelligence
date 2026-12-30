@@ -278,6 +278,37 @@ def month_schedule(month):
     except Exception:pass
     return items
 
+# The last published BLS schedule is a fallback for outages. Prefer live
+# listings, suppress old dates when an agency changes its calendar and mark
+# the source date explicitly. Do not project dates past the supplied year.
+BLS_SCHEDULE={
+    'jobs':('empsit','08:30','0108 0205 0305 0402 0507 0604 0702 0806 0903 1008 1105 1203'),
+    'cpi':('cpi','08:30','0113 0211 0310 0413 0512 0610 0714 0811 0914 1014 1110 1210'),
+    'ppi':('ppi','08:30','0114 0212 0312 0414 0513 0611 0715 0810 0910 1015 1112 1215'),
+    'jolts':('jolts','10:00','0105 0202 0309 0330 0504 0602 0629 0803 0831 1005 1102 1201')
+}
+def add_bls_dates(items,day,end):
+    for k,(slug,clock,dates) in BLS_SCHEDULE.items():
+        link=BLSCAL+'news_release/'+slug+'.htm'
+        direct=[]
+        try:
+            doc=fetch(link,timeout=5)
+            plain=' '.join(unescape(re.sub(r'<[^>]+>',' ',doc)).split())
+            for m in re.finditer(r'([A-Za-z]{3})\.? (\d{1,2}), (\d{4}) (\d{1,2}:\d{2} [AP]M)',plain):
+                try:at=datetime.strptime(' '.join(m.groups()),'%b %d %Y %I:%M %p')
+                except ValueError:continue
+                direct.append([at.date().isoformat(),k,at.strftime('%H:%M'),link])
+        except Exception:pass
+        if direct:
+            covered={x[0][:7] for x in direct}
+            items[:]=[x for x in items if x[1]!=k or x[0][:7] not in covered]
+            items.extend(direct)
+        known={x[0][:7] for x in items if x[1]==k}
+        for mmdd in dates.split():
+            d='2027-'+mmdd[:2]+'-'+mmdd[2:]
+            if day.isoformat()<=d<=end.isoformat() and d[:7] not in known:
+                items.append([d,k,clock,link,'BLS schedule checked Dec 30, 2026. Confirm any changes with BLS.'])
+
 def release_data(day,key):
     end=day+timedelta(days=62)
     items=[]
@@ -325,15 +356,17 @@ def release_data(day,key):
                     when=datetime.strptime(d[0]+' '+y[1],'%B %d %I:%M %p %Y')
                     items.append([when.date().isoformat(),event_type(ev[0]),when.strftime('%H:%M'),link])
         except Exception: pass
+    add_bls_dates(items,day,end)
     return [x for x in items if x[1] and day.isoformat()<=x[0]<=end.isoformat()]
 
 def event_list(events,now):
     result={}
-    for d,k,tm,src in events:
+    for d,k,tm,src,*note in events:
         if k not in EV or d<now.date().isoformat() or (d==now.date().isoformat() and tm and tm<now.strftime('%H:%M')):continue
         if not src.startswith(('https://www.federalreserve.gov/','https://www.bls.gov/','https://www.bea.gov/','https://fred.stlouisfed.org/')): continue
         if (d,k) in result and result[d,k]['time'] and not tm:continue
         label,meaning,_=EV[k]
+        if note:meaning+=' '+note[0]
         result[d,k]=dict(date=d,time=tm,name=label,why=meaning,url=src,kind=k)
     return [result[k] for k in sorted(result,key=lambda x:(x[0],result[x]['time'] or '23:59',x[1]))]
 
