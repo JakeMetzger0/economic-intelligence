@@ -190,7 +190,13 @@ def pull(now):
         return {},'Unavailable'
     with ThreadPoolExecutor(max_workers=3) as aux:
         parallel=[aux.submit(fn,*args) for fn,args in [(treasury_data,(day,)),(bls_data,(day,)),(release_data,(day,key))]]
-        responses=pool_map(IDS,fetch_many,3)
+        core=['GDPC1','PCEPI','MORTGAGE30US','DFEDTARL','DFEDTARU']
+        responses=pool_map(core,fetch_many,3)
+        if any(v and v[0] for v in responses.values()):
+            responses.update(pool_map([s for s in IDS if s not in core],fetch_many,3))
+        else:
+            print("Core FRED sources unavailable. Stopping further requests to this provider.",flush=True)
+            responses.update({s:None for s in IDS if s not in responses})
         raw={k:(v or ({},''))[0] for k,v in responses.items()}
         via={k:(v or ({},'Unavailable'))[1] for k,v in responses.items()}
         side=[]
@@ -235,12 +241,41 @@ def fed_meetings(html,years):
     clean=' '.join(clean.split())
     items=[]
     for yr in years:
-        h=re.search(str(yr)+r'\s+FOMC Meetings(.+?)(?:\d{4}\s+FOMC Meetings|Back to Top|$)', clean, flags=re.I)
+        h=re.search(str(yr)+r'\s+FOMC Meetings(.+?)(?:\d{4}\s+FOMC Meetings|\bNote\s*:|Back to Top|$)', clean, flags=re.I)
         if not h:continue
         for match in re.finditer(r'\b('+'|'.join(calendar.month_name[1:])+r')\s+(\d{1,2})\s*[-–]\s*(\d{1,2})\b',h.group(1)):
             if int(match[3])!=int(match[2])+1: continue
             try: items.append([date(yr,list(calendar.month_name).index(match[1]),int(match[3])).isoformat(),'fed','',FEDCAL])
             except ValueError: pass
+    return items
+
+def month_schedule(month):
+    # Check official monthly lists for releases that are absent from a feed.
+    # Times on the agency sites are Eastern. Do not invent a release time.
+    items=[]
+    bls=f'https://www.bls.gov/schedule/{month.year}/{month.month:02d}_sched_list.htm'
+    def strip_html(doc):
+        return ' '.join(unescape(re.sub(r'<[^>]+>',' ',doc)).split())
+    try:
+        text=strip_html(fetch(bls,timeout=6))
+        for m in re.finditer(r'([A-Za-z]+ \d{1,2}, \d{4}) (\d{1,2}:\d{2} [AP]M) ',text):
+            k=event_type(text[m.end():m.end()+100])
+            if k not in ('jolts','jobs','cpi','ppi'):continue
+            when=datetime.strptime(m[1]+' '+m[2],'%B %d, %Y %I:%M %p')
+            if (when.year,when.month)==(month.year,month.month):
+                items.append([when.date().isoformat(),k,when.strftime('%H:%M'),bls])
+    except Exception:pass
+    url='https://www.federalreserve.gov/newsevents/'+month.strftime('%Y-%B').lower()+'.htm'
+    try:
+        text=strip_html(fetch(url,timeout=6))
+        clock=r'(\d{1,2}:\d\d) ([ap])\.m\. '
+        for kind,pattern in [
+            ('industrial',r'G\.17 [-–] Industrial Production and Capacity Utilization (\d{1,2})\b'),
+            ('minutes',r'FOMC Minutes Meeting of [A-Za-z]+ \d{1,2}[-–]\d{1,2} (\d{1,2})\b')]:
+            for m in re.finditer(clock+pattern,text,re.I):
+                tm=datetime.strptime(m[1]+' '+m[2].upper()+'M','%I:%M %p').strftime('%H:%M')
+                items.append([month.replace(day=int(m[3])).isoformat(),kind,tm,url])
+    except Exception:pass
     return items
 
 def release_data(day,key):
@@ -249,11 +284,15 @@ def release_data(day,key):
     if key:
         try:
             params=dict(api_key=key,file_type='json',realtime_start=day,realtime_end=end,
-                        include_release_dates_with_no_data='true',limit=1000,order_by='release_date')
-            rows=json.loads(fetch('https://api.stlouisfed.org/fred/releases/dates',params))['release_dates']
-            for rec in rows:
-                k=event_type(rec.get('release_name',''))
-                if k:items.append([rec['date'],k,'',FCAL])
+                        include_release_dates_with_no_data='true',limit=1000,order_by='release_date',sort_order='asc')
+            # Read earlier releases first and follow additional pages if necessary.
+            for offset in range(0,6000,1000):
+                page=json.loads(fetch('https://api.stlouisfed.org/fred/releases/dates',dict(params,offset=offset)))
+                rows=page['release_dates']
+                for rec in rows:
+                    k=event_type(rec.get('release_name',''))
+                    if k:items.append([rec['date'],k,'',FCAL])
+                if not rows or offset+len(rows)>=int(page.get('count',0)):break
         except Exception: pass
     try:
         txt=fetch('https://www.bls.gov/schedule/news_release/bls.ics')
@@ -266,6 +305,10 @@ def release_data(day,key):
             if start[3]: at=at.replace(tzinfo=timezone.utc).astimezone(EAST)
             items.append([at.date().isoformat(),k,at.strftime('%H:%M') if start[2] else '',BLSCAL])
     except Exception: pass
+    month=day.replace(day=1)
+    while month<=end:
+        items.extend(month_schedule(month))
+        month=shift(month,1)
     try: items.extend(fed_meetings(fetch(FEDCAL),{day.year,end.year}))
     except Exception: pass
     for link in [BEACAL, BEACAL+'/next-year']:
@@ -289,6 +332,7 @@ def event_list(events,now):
     for d,k,tm,src in events:
         if k not in EV or d<now.date().isoformat() or (d==now.date().isoformat() and tm and tm<now.strftime('%H:%M')):continue
         if not src.startswith(('https://www.federalreserve.gov/','https://www.bls.gov/','https://www.bea.gov/','https://fred.stlouisfed.org/')): continue
+        if (d,k) in result and result[d,k]['time'] and not tm:continue
         label,meaning,_=EV[k]
         result[d,k]=dict(date=d,time=tm,name=label,why=meaning,url=src,kind=k)
     return [result[k] for k in sorted(result,key=lambda x:(x[0],result[x]['time'] or '23:59',x[1]))]
