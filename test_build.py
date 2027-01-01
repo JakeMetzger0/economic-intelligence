@@ -99,4 +99,38 @@ class Publication(unittest.TestCase):
         self.assertEqual(later['baseline']['asof'],'2025-03-21')
         self.assertIn('gdp',later['baseline']['readings'])
 
+class MacroReport(unittest.TestCase):
+    def test_score_endpoints_and_missing_data(self):
+        for endpoint,total in [(2,0),(3,100)]:
+            m={row[0]:dict(status='ok',value=row[endpoint]) for row in b.FACTORS}
+            m['pce']['value']+=2
+            self.assertEqual(b.conditions(m)['score'],total)
+            m['pce']['value']=4-m['pce']['value']
+            self.assertEqual(b.conditions(m)['score'],total)
+        m['vix']['status']='late'
+        self.assertIsNone(b.conditions(m)['score'])
+        self.assertIsNone(b.conditions(m)['rows'][-1]['score'])
+
+    def test_sector_alignment(self):
+        a=sample()
+        a['raw']['USCONS']={'2025-02-01':103,'2024-11-01':100,'2024-02-01':90}
+        a['raw']['USINFO']={'2025-01-01':101,'2024-12-01':100}
+        m=b.build(a)
+        self.assertEqual([row['sid'] for row in m['industries']],['USCONS'])
+        rates=m['industries'][0]['rates']
+        self.assertAlmostEqual(rates['3']['rate'],3)
+        self.assertEqual(rates['12']['jobs'],13)
+        self.assertNotIn('1',rates)
+        self.assertFalse(m['recession']['current'])
+
+    def test_sahm_lag(self):
+        a=sample()
+        a['raw']['SAHMREALTIME']={'2025-01-01':0.50}
+        self.assertFalse(b.build(a)['recession']['current'])
+        a['raw']['SAHMREALTIME']['2025-02-01']=-0.03
+        result=b.build(a)['recession']
+        self.assertTrue(result['current'])
+        self.assertEqual(result['value'],-0.03)
+
+
 if __name__=='__main__':unittest.main()
