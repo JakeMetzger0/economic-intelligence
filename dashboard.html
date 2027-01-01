@@ -277,9 +277,13 @@ html[data-theme=dark]{color-scheme:dark;--paper:#081721;--card:#102633;--soft:#1
 @media(max-width:1130px){.band button{padding:13px 11px;gap:9px}.band b{font-size:15px}.band .icon{display:none}.dial{width:48px;height:48px}.factor{gap:7px}.datebar{display:none}.mobile-stamp{display:block;margin-top:10px;font-size:11px;color:var(--dim)}}
 @media(max-width:900px){.signals,.geo{grid-template-columns:1fr}.band{grid-template-columns:1fr 1fr}.band button:nth-child(odd){border-left:0}.band button:nth-child(n+3){border-top:1px solid #355564}.band button{padding:13px 17px}.band .icon{display:block}.tabrow{gap:19px}.riskgraph{max-width:620px}}
 @media(max-width:675px){.band button{padding:12px}.band .icon{display:none}.band em{font-size:10.5px}.band small{font-size:9px;letter-spacing:1px}.band b{font-size:14px}.band button:first-child{gap:7px}.dial{width:38px;height:38px}.dial strong{font-size:16px}.bigscore .dial{width:76px;height:76px}.bigscore strong{font-size:25px}.bigscore{gap:13px}.bigscore h2{font-size:23px}.factor{grid-template-columns:1.1fr 1fr .8fr 26px;font-size:12px}.factor .icon{display:none}.factor small,.sectrow small{font-size:10px}.sectrow{gap:7px;font-size:12px;grid-template-columns:1.4fr .8fr 65px}.stack,.geo,.signals{gap:12px}.state .row{font-size:14px}.brandbar .actions button{padding:6px!important}.band{margin-bottom:10px}.band em{line-height:1.3}.riskgraph text{font-size:15px}}
-@media(max-width:380px){.band button{padding:10px 8px}.band b{font-size:13px}.brandbar #refresh{display:none}.brand{font-size:14px}.factor{grid-template-columns:1fr 1fr .6fr 24px}.dial{width:32px;height:32px}}
+@media(max-width:380px){.band button{padding:10px 8px}.band b{font-size:13px}.brandbar #refresh{display:inline-flex}.brand{font-size:14px}.factor{grid-template-columns:1fr 1fr .6fr 24px}.dial{width:32px;height:32px}}
 @media print{.band,.panel,.factor,.sectrow{break-inside:avoid}.band button{padding:8px}.band b{font-size:14px}.map-card{display:none}.signals,.geo{display:block}.signals .panel,.geo .panel{margin-bottom:10px}}
 
+
+@media(max-width:340px){.brandbar #refresh{display:none}.brand{font-size:13px}.actions{gap:3px}}
+@media screen{html[data-theme=dark] .subnav button.on{background:#89e4cc;color:#092b32;border-color:#89e4cc}}
+#riskmonth{margin:0}
 </style>
 </head>
 <body>
@@ -302,7 +306,7 @@ const ICONS={share:'M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 1 0-7-7l-1.8 1.7 M14 11a5 5
 const ico=name=>`<svg viewBox="0 0 24 24" class="icon" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${ICONS[name]}"/></svg>`
 const pages={brief:'Briefing',macro:'Macro report',sectors:'Sectors',economy:'Indicators',money:'Rates & money',markets:'Markets',calendar:'Calendar',data:'Sources',about:'About'}
 const pageKey=()=>location.hash.slice(1)
-const resolveView=k=>['risk','regime'].includes(k)?'macro':Object.hasOwn(pages,k)?k:'brief'
+const resolveView=k=>k==='heatmap'?'sectors':['sectorquotes','bonds'].includes(k)?'markets':['risk','regime'].includes(k)?'macro':Object.hasOwn(pages,k)?k:'brief'
 let view=resolveView(pageKey()), group=0, current='', range='1y', serial=0
 const num=(v,n=2,s=false)=>v==null?'N/A':((v<0&&Math.abs(v)*10**n>=0.5)?'−':(s&&v>0&&v*10**n>=0.5)?'+':'')+Math.abs(v).toLocaleString('en-US',{minimumFractionDigits:n,maximumFractionDigits:n})
 const money=v=>v==null?'N/A':'$'+num(v,0)
@@ -393,7 +397,7 @@ $('theme').onclick=()=>{
 }
 const factorSet=D.conditions||{rows:[],score:null},totalScore=factorSet.score
 const risk=D.recession||{current:false,history:[]}
-let riskYears=5,sectorMonths=3,sectorTab='jobs'
+let riskYears=5,sectorMonths=3,sectorTab=pageKey()==='heatmap'?'prices':'jobs'
 const bandName=x=>x==null?'Incomplete':x<40?'Challenging':x<65?'Mixed':'Supportive'
 const bandTone=x=>x==null?'muted':x<40?'down':x<65?'neutral':'up'
 const riskName=!risk.current?'Awaiting data':risk.value>=.5?'Threshold met':'Below threshold'
@@ -415,10 +419,10 @@ function overviewStrip(){
  const {cycle,prices}=climate(),rows=sortedIndustries(3)
  const cell=(nav,label,headline,caption,extra='')=>`<button data-nav="${nav}">${extra}<span><small>${label}</small><b>${headline}</b><em>${caption}</em></span>${ico('next')}</button>`
  return `<section class="band" aria-label="Macro report highlights">
- ${cell('macro','Macro score',bandName(totalScore),totalScore==null?'Check missing inputs':'Out of 100 · Six signals',dial(totalScore,true))}
+ ${cell('macro','Macro score',bandName(totalScore),totalScore==null?'Check missing inputs':'Six signals · Out of 100',dial(totalScore,true))}
  ${cell('regime','Market regime',cycle,prices)}
  ${cell('risk','Recession watch',riskName,risk.current?`Sahm ${riskValue} · ${risk.period}`:'View last report')}
- ${cell('sectors','Sector watch',rows.length?`${rows.filter(i=>i.rates[3].rate>0).length} of ${rows.length} hiring`:'Sector performance',rows.length?'Net job growth · 3 months':'Explore the stock map')}
+ ${cell('sectors','Sector watch',rows.length?`${rows.filter(i=>i.rates[3].rate>0).length} of ${rows.length} added jobs`:'Sector performance',rows.length?'Net job growth · 3 months':'Explore the stock map')}
  </section>`
 }
 function factorCard(){
@@ -459,7 +463,7 @@ function riskCard(){
  <div class="readout ${!risk.current?'muted':risk.value>=.5?'down':'up'}">${riskValue} · ${riskName}</div>
  <p class="note">${risk.current?`${risk.period} · ${risk.value>=.5?'This labor warning has triggered. Check production and hiring for confirmation.':'This labor warning has not triggered. Other signs of weakness can still appear.'}`:risk.history.length?`Latest available month is ${risk.period}. Waiting for a current reading.`:'No data available. Check the source below.'}</p>
  <div id="riskplot"></div>
- <p class="note">The dashed line marks 0.50 percentage points. The rule flags a possible recession once the three-month average unemployment rate rises that far above its lowest three-month average in the previous year. A warning can arrive after a downturn begins.</p>
+ <p class="note">Gaps indicate missing months. The dashed line marks 0.50 percentage points. The rule flags a possible recession once the three-month average unemployment rate rises that far above its lowest three-month average in the previous year. A warning can arrive after a downturn begins.</p>
  <p class="note">${links('https://fred.stlouisfed.org/series/SAHMREALTIME','Claudia Sahm via FRED')} · Monthly, using information available at each release. This measures a gap, not a probability.</p>
  <h3 style="margin-top:20px">Do other warnings agree?</h3><p class="note">Three additional checks on activity. These thresholds are screening rules and do not enter the Sahm calculation.</p>
  ${tests.map(([k,label,rule,flag])=>`<button class="state" data-id="${k}"><div class="row"><b>${label}</b><span class="${!valid(k)||flag==null?'muted':flag?'down':'up'}">${!valid(k)||flag==null?'Unavailable':flag?'Warning':'Clear'}</span></div><p>${rule}</p><small>${numberFor(k)} · ${stampFor(k)}${k==='claims4'&&valid(k)&&flag!=null?' · '+pct(100*M.claims4.move/M.claims4.base,1)+' in four weeks':''}</small></button>`).join('')}</section>`
@@ -494,7 +498,7 @@ function plotRisk(){
  marker(vs.length-1)
 }
 function macroView(){
- return intro('Macro report · U.S.','How supportive is the economy for investors?','The score summarizes reported conditions. Use the market regime to understand the drivers and recession watch to check for deterioration. No trading signal or return forecast.')+
+ return intro('Macro report · U.S.','How supportive is the economy for investors?','This experimental score summarizes reported conditions. Use the market regime to understand the drivers and recession watch to check for deterioration. No trading signal or return forecast.')+
  `<div class="subnav"><button data-nav="regime">Market regime ↓</button><button data-nav="risk">Recession watch ↓</button><button data-nav="sectors">Sector watch →</button></div><div class="signals"><div class="stack">${factorCard()}${strategyCard()}</div><div class="stack">${regimeCard()}${riskCard()}</div></div>`
 }
 function industries(){
@@ -605,14 +609,14 @@ function calc(){
 }
 
 
-let basket='main'
+let basket=pageKey()==='sectorquotes'?'sector':pageKey()==='bonds'?'income':'main'
 const marketGroups={main:'Global assets',income:'Bonds & alternatives',sector:'U.S. sectors'}
 const groupOf=r=>r.sector?'sector':['SPY','VTI','IWM','QQQ','VEA','VWO'].includes(r.ticker)?'main':'income'
 function marketView(){
  const tickers=F.rows.filter(r=>groupOf(r)===basket)
  const top=['t10','usd','oil','vix'].filter(k=>M[k]).map(k=>mini(M[k].name,valid(k)?value(M[k]):'N/A',k,labelDate(M[k]))).join('')
  const hint={main:'Compare small caps with the S&P 500. Smaller companies can be more sensitive to financing costs. Check developed and emerging markets to see whether a move extends outside the U.S.',income:'Compare Treasury funds with corporate bonds. Longer bonds tend to react more to rate changes. High-yield funds also reflect the risk that borrowers may struggle to pay.',sector:'Look at which industries are moving together. If utilities and staples rise while industrials fall, check borrowing costs and factory output before drawing a conclusion.'}
- return intro('Across markets','How financial markets are moving','The four readings below come from the economic report. Fund prices update separately through TradingView and may be delayed.')+
+ return intro('Across markets','How financial markets are moving','The four readings come from the economic report. TradingView updates fund prices separately. A D beside a price means a delayed quote. Check the symbol for the delay.')+
  `<div class="smallcards">${top}</div>
  <section class="panel fundsummary"><div class="subnav">${Object.entries(marketGroups).map(([k,n])=>activeButton(k,n,k===basket,'basket')).join('')}</div>
  <p class="note" style="margin:0 0 12px">${hint[basket]}</p>
@@ -684,6 +688,8 @@ function navigate(k,record=true){
  $('modal').close()
  const viewBefore=view
  view=resolveView(k)
+ if(view==='sectors')sectorTab=k==='heatmap'?'prices':'jobs'
+ if(view==='markets')basket=k==='sectorquotes'?'sector':k==='bonds'?'income':'main'
  if(record&&pageKey()!==k)history.pushState(null,'','#'+k)
  if(k==='economy')group=viewBefore==='money'?3:0
  render()
@@ -800,7 +806,7 @@ const shareText=()=>ico('share')+'<span class="txt">Copy link</span>'
 $('refresh').innerHTML=shareText()
 if(!hosted)$('refresh').style.display='none'
 $('refresh').onclick=async()=>{
- const link=location.origin+location.pathname+location.hash
+ const link=location.origin+location.pathname+(location.hash&&/^[a-z]+$/.test(pageKey())?location.hash:'')
  try{
   await navigator.clipboard.writeText(link)
   $('refresh').innerHTML='Copied'
@@ -861,18 +867,18 @@ document.addEventListener('click',e=>{
  if(a.nav)navigate(a.nav)
  if(a.riskyears){riskYears=+a.riskyears;render(false);document.querySelector('[data-riskyears="'+riskYears+'"]')?.focus({preventScroll:true})}
  if(a.months){sectorMonths=+a.months;render(false)}
- if(a.sectorview){sectorTab=a.sectorview;render(false)}
+ if(a.sectorview){sectorTab=a.sectorview;history.replaceState(null,'',sectorTab==='prices'?'#heatmap':'#sectors');render(false)}
  if(a.id)metricDetail(a.id)
  if(a.fund)showFund(a.fund)
  if(a.group!=null){group=+a.group;render()}
  if(a.event!=null)releaseDetail(+a.event)
  if(a.close!=null)$('modal').close()
  if(a.find!=null)findItem()
- if(a.compare){basket=a.compare;navigate('markets')}
+ if(a.compare){navigate(a.compare==='sector'?'sectorquotes':a.compare==='income'?'bonds':'markets')}
  if(a.cost)selectCost(a.cost)
  if(a.export!=null)exportCSV()
  if(a.range){range=a.range;metricDetail(current,true)}
- if(a.basket){basket=a.basket;render(false)}
+ if(a.basket){basket=a.basket;history.replaceState(null,'',basket==='sector'?'#sectorquotes':basket==='income'?'#bonds':'#markets');render(false)}
 })
 document.addEventListener('input',e=>{if(['principal','rate','years','inflation'].includes(e.target.id))calc()})
 document.addEventListener('keydown',e=>{if(e.key==='/'&&!['INPUT','SELECT'].includes(e.target.tagName)&&!e.altKey&&!e.metaKey&&!e.ctrlKey){e.preventDefault();findItem()}})
