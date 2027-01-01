@@ -178,6 +178,63 @@ def pool_map(keys,func,workers=4):
         return dict(zip(keys,pool.map(invoke,keys)))
 
 
+# Separate optional series keep the 55-indicator publication gate stable.
+INDUSTRIES = {
+    'USMINE':'Mining and logging', 'USCONS':'Construction', 'MANEMP':'Manufacturing',
+    'USTPU':'Trade, transport and utilities', 'USINFO':'Information',
+    'USFIRE':'Financial activities', 'USPBS':'Professional and business services',
+    'USEHS':'Private education and health', 'USLAH':'Leisure and hospitality',
+    'USSERV':'Other services', 'USGOVT':'Government'
+}
+EXTRAS = [*INDUSTRIES, 'SAHMREALTIME']
+
+# A descriptive rubric, not an estimated model. Anchors run from 0 to 100 points.
+FACTORS = [
+    ('gdp','Output',-2,4,'Annualized real GDP growth. Expanding production can support sales.'),
+    ('jobs3','Hiring',-100,200,'Monthly payroll gains averaged over three months. Hiring supports household income.'),
+    ('spend','Demand',-2,4,'Real spending growth over one year. Higher volumes can help businesses cover fixed costs.'),
+    ('pce','Price stability',4,0,'Absolute distance from 2% annual PCE inflation, in percentage points. Both extremes lower the score.'),
+    ('nfci','Financing',1,-1,'Chicago Fed index. Lower values indicate easier access to funding relative to history.'),
+    ('vix','Volatility',35,12,'Expected size of S&P 500 swings. Calmer markets score higher even when shares are expensive.')
+]
+
+def conditions(m):
+    rows=[]
+    for key,label,low,high,description in FACTORS:
+        r=m[key]
+        points=None
+        if r['status']=='ok':
+            x=r['value']
+            if key=='pce': x=abs(x-2)
+            points=round(max(0,min(100,100*(x-low)/(high-low))))
+        rows.append(dict(key=key,label=label,score=points,low=low,high=high,why=description))
+    total=round(stat.mean(r['score'] for r in rows)) if all(r['score'] is not None for r in rows) else None
+    return dict(rows=rows,score=total)
+
+def additional_data(raw,m,day):
+    # Compare all industries to the same national payroll period. Never fill missing months.
+    payroll=m['jobs']
+    industries=[]
+    if payroll['status']=='ok':
+        end=date.fromisoformat(payroll['date'])
+        for sid,label in INDUSTRIES.items():
+            s=raw.get(sid,{})
+            if s.get(end,0)<=0: continue
+            rates={}
+            for n in [1,3,12]:
+                base=s.get(shift(end,-n))
+                if base and base>0:
+                    rates[str(n)]=dict(rate=100*(s[end]/base-1),jobs=s[end]-base)
+            if rates:industries.append(dict(name=label,sid=sid,rates=rates))
+    sahm=raw.get('SAHMREALTIME',{})
+    d=max(sahm,default=None)
+    current=bool(d and (day-cutoff(d,'M')).days<=78 and
+                 (not m['unemp']['date'] or d.isoformat()>=m['unemp']['date']))
+    return dict(industries=industries,conditions=conditions(m),
+                recession=dict(current=current,period=period(d,'M'),value=sahm.get(d),
+                               history=[[t.isoformat(),v] for t,v in sorted(sahm.items())]))
+
+
 def pull(now):
     day=now.date()
     key=os.environ.get('FRED_API_KEY','').strip()
@@ -194,6 +251,7 @@ def pull(now):
         responses=pool_map(core,fetch_many,3)
         if any(v and v[0] for v in responses.values()):
             responses.update(pool_map([s for s in IDS if s not in core],fetch_many,3))
+            responses.update(pool_map(EXTRAS,fetch_many,3))
         else:
             print("Core FRED sources unavailable. Stopping further requests to this provider.",flush=True)
             responses.update({s:None for s in IDS if s not in responses})
@@ -503,12 +561,12 @@ def build(data):
     when=datetime.fromisoformat(data['fetched']).astimezone(EAST)
     today=when.date()
     raw={k:{date.fromisoformat(d):v for d,v in data['raw'].get(k,{}).items()
-            if d<=today.isoformat() and isinstance(v,(float,int)) and math.isfinite(v)} for k in IDS}
+            if d<=today.isoformat() and isinstance(v,(float,int)) and math.isfinite(v)} for k in IDS+EXTRAS}
     m,h={},{}
     for r in SCHEMA:
         m[r['id']],h[r['id']]=calc_metric(r,raw,data['via'],today)
     funds=markets()
-    return {'metrics':m,'markets':funds,'groups':GROUPS,'curve':yield_curve(h,m),
+    return {**additional_data(raw,m,today),'metrics':m,'markets':funds,'groups':GROUPS,'curve':yield_curve(h,m),
             'events':event_list(data['events'],when),'asof':today.isoformat(),
             'stamp':when.strftime('%b %d, %Y · %I:%M %p ET').replace(' 0',' '),
             'read':interpret(h,m),'good':sum(r['status']=='ok' for r in m.values()),
