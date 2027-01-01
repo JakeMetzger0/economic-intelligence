@@ -10,9 +10,11 @@ Where to start
 
 1. Read the summary and the eight headline figures. Check the date next to each figure. The date in the header shows when the sources were checked.
 2. Select a number to see its history, source, units and interpretation. Use the search button or press / to find a series or fund.
-3. Use Rates & money to compare Treasury yields or test a cash and mortgage scenario. Estimates use the inputs you enter.
-4. Open Markets for separately supplied TradingView quotes. Times and delays vary by exchange. Calendar lists selected releases. Agency dates can change.
-5. Open Sources & methods to see the formulas, gaps and time limits. CSV exports the economic readings. Print saves the current view via your browser.
+3. Open Macro report for the six-factor score, market regime and recession watch. Each score scales a reading between published anchors and the six receive equal weight. Missing inputs suspend the score. These untested rules describe conditions and cannot predict returns. The [real-time Sahm Rule](https://fred.stlouisfed.org/series/SAHMREALTIME) by Claudia Sahm measures labor market deterioration in percentage points.
+4. Sectors compares BLS employment across 11 industry groups for the same period and shows stock performance separately. Industry payrolls and equity sectors use different classifications.
+5. Use Rates & money to compare Treasury yields or test a cash and mortgage scenario. Estimates use the inputs you enter.
+6. Open Markets for separately supplied TradingView quotes. Times and delays vary by exchange. Calendar lists selected releases. Agency dates can change.
+7. Open Sources & methods to see the formulas, gaps and time limits. CSV exports the economic readings. Print saves the current view via your browser.
 
 Reading a change
 ----------------
@@ -24,9 +26,9 @@ The first successful report each month supplies a reference for later comparison
 How updates work
 ----------------
 
-GitHub Actions checks for new data daily at 9:17 AM, 1:17 PM and 6:17 PM Eastern. Runs can be delayed. A page left open checks for a newer report every 15 minutes and when the tab becomes active. The report warns readers if the last successful check is more than 30 hours old.
+GitHub Actions checks for new data weekdays every 30 minutes from 8:07 AM to 4:37 PM and again at 6:17 PM Eastern. Weekend checks run at 9:17 AM and 6:17 PM Eastern. Runs can be delayed. A page left open checks for a newer report every two minutes and when the tab becomes active. The report warns readers if the last successful check is more than 30 hours old.
 
-A build must have all eight current headline readings and at least 44 of the 55 current indicators. Additional consistency checks protect the publication step. A failed build leaves the last successfully deployed page available. A missing release date or fund quote does not stop the economic report.
+A build must have all eight current headline readings and at least 44 of the 55 current indicators. Additional consistency checks protect the publication step. A failed build leaves the last successfully deployed page available. The Sahm Rule and industry series are supplemental and have their own availability checks. A missing release date or fund quote does not stop the economic report.
 
 [Check the update history or run a manual refresh](https://github.com/JakeMetzger0/economic-intelligence/actions/workflows/publish.yml)
 
@@ -41,6 +43,6 @@ Maintenance
 Data credits
 ------------
 
-The primary source is [FRED, Federal Reserve Bank of St. Louis](https://fred.stlouisfed.org/). Each detail view identifies the underlying agency and series. Other inputs include the [Bureau of Labor Statistics](https://www.bls.gov/), [Treasury](https://home.treasury.gov/resource-center/data-chart-center/interest-rates), [BEA](https://www.bea.gov/news/schedule) and [Federal Reserve](https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm). [TradingView](https://www.tradingview.com/) supplies market quotes when that view opens. Third-party data and marks belong to their providers. See [FRED data notices](https://fred.stlouisfed.org/legal/) and the [API terms](https://fred.stlouisfed.org/docs/api/terms_of_use.html).
+The primary source is [FRED, Federal Reserve Bank of St. Louis](https://fred.stlouisfed.org/). Each detail view identifies the underlying agency and series. Other inputs include the [Bureau of Labor Statistics](https://www.bls.gov/), [Treasury](https://home.treasury.gov/resource-center/data-chart-center/interest-rates), [BEA](https://www.bea.gov/news/schedule) and [Federal Reserve](https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm). [TradingView](https://www.tradingview.com/) supplies market quotes and the stock heatmap when those views open. Third-party data and marks belong to their providers. See [FRED data notices](https://fred.stlouisfed.org/legal/) and the [API terms](https://fred.stlouisfed.org/docs/api/terms_of_use.html).
 
 This product uses the FRED® API but is not endorsed or certified by the Federal Reserve Bank of St. Louis. This dashboard is for education. No personalized advice or return forecast is provided.
